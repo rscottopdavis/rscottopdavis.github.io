@@ -22,9 +22,14 @@ const FORBIDDEN = [
   // Backend / secrets / third parties
   { label: 'Gemini or API key reference', re: /gemini|api[_ ]?key|genai/i },
   { label: 'third-party font CDN', re: /fonts\.(googleapis|gstatic)\.com/i },
+  // Custom domain: every public URL must use https://scottdavis.de (the old address only redirects)
+  { label: 'old github.io address (use https://scottdavis.de)', re: /rscottopdavis\.github\.io/i, skip: ['README.md'] },
+  { label: 'insecure link to own domain', re: /http:\/\/(www\.)?scottdavis\.de/i, skip: ['README.md'] },
 ];
 const REQUIRED = [
-  'https://rscottopdavis.github.io/iel-portfolio/',
+  '<link rel="canonical" href="https://scottdavis.de/" />',
+  'Sitemap: https://scottdavis.de/sitemap.xml',
+  'https://scottdavis.de/iel-portfolio/',
   'https://iel-command-center.streamlit.app/',
   'Part-time, alongside the full-time MBA',
   'og:image',
@@ -61,7 +66,8 @@ for (const f of files) {
   if (!textExt.has(extname(f).toLowerCase())) continue;
   const text = readFileSync(f, 'utf8');
   corpus += text;
-  for (const { label, re } of FORBIDDEN) {
+  for (const { label, re, skip = [] } of FORBIDDEN) {
+    if (skip.some((s) => f.replaceAll('\\', '/').endsWith(s))) continue;
     const m = text.match(re);
     if (m) {
       console.error(`FAIL  ${label}: "${m[0]}" in ${f}`);
@@ -74,6 +80,14 @@ for (const needle of REQUIRED) {
     console.error(`FAIL  missing required content: ${needle}`);
     failures++;
   }
+}
+// Custom domain must survive every build: dist/CNAME documents it (GitHub Pages keeps the domain in repo
+// settings for Actions deployments; the file guards against accidental removal of the configuration).
+try {
+  if (readFileSync(join(DIST, 'CNAME'), 'utf8').trim() !== 'scottdavis.de') throw new Error();
+} catch {
+  console.error('FAIL  dist/CNAME missing or not "scottdavis.de"');
+  failures++;
 }
 console.log(`Scanned ${files.length} files in ${SCAN_ROOTS.join(', ')}.`);
 if (failures) {

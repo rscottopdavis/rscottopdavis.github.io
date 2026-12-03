@@ -90,7 +90,7 @@ export const PORTFOLIO_ASSETS = {
 };
 
 export const IEL_LINKS = {
-  portfolio: 'https://rscottopdavis.github.io/iel-portfolio/',
+  portfolio: 'https://scottdavis.de/iel-portfolio/',
   commandCenter: 'https://iel-command-center.streamlit.app/',
 };
 
