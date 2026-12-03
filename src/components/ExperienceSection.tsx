@@ -116,13 +116,29 @@ export function ExperienceSection() {
 
                   {entry.accomplishments.length > 0 && (
                     <ul className="mt-4 space-y-2 text-sm leading-[1.65] text-[#142D30]/85">
-                      {entry.accomplishments.map((item) => (
+                      {entry.accomplishments.slice(0, 2).map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#D8B77A]" aria-hidden="true" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
+                  )}
+
+                  {entry.accomplishments.length > 2 && (
+                    <details className="mt-2 text-sm leading-[1.65] text-[#142D30]/85">
+                      <summary className="cursor-pointer py-1 text-xs font-medium text-[#315D58] underline decoration-[#D8B77A] underline-offset-4 hover:text-[#142D30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142D30]">
+                        {entry.accomplishments.length - 2} more {entry.accomplishments.length - 2 === 1 ? 'accomplishment' : 'accomplishments'}
+                      </summary>
+                      <ul className="mt-2 space-y-2">
+                        {entry.accomplishments.slice(2).map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#D8B77A]" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
                   )}
 
                   <p className="mt-5 text-xs leading-relaxed text-[#315D58]">

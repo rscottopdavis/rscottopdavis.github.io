@@ -111,14 +111,15 @@ export const SITE_PROFILE = {
 export const HERO_CONTENT = {
   kicker: 'Commercial Strategy · Business Transformation · Applied AI',
   headline: 'Building better businesses through people, strategy and technology.',
-  lead: 'I bring international commercial leadership experience together with an MBA at ESMT Berlin and a practical approach to business transformation. My work focuses on building stronger commercial systems, aligning people across functions and using technology to make organizations more effective.',
+  lead: 'More than ten years of commercial leadership: I turned an underdeveloped territory into the highest-revenue region, led an 11-person Sales & Marketing team through a commercial turnaround, and directed post-acquisition integration and international expansion. Now completing a full-time MBA at ESMT Berlin, I build commercial systems that align people across functions and put technology to practical use.',
   primaryCta: 'View Experience & CV',
   secondaryCta: 'Explore Consulting Portfolio',
   ielSummaryLabel: 'Flagship independent initiative',
   ielSummaryTitle: 'The Intelligent Enterprise Lab',
   ielSummaryCopy:
     'Working prototypes and operating models exploring how organizations improve commercial decisions, coordinate workflows and govern AI, built around a fictional enterprise with synthetic data.',
-  imageCaption: 'Berlin, where I am completing my MBA at ESMT Berlin.',
+  imageCaption: 'Scott Davis · Commercial leader and MBA candidate, ESMT Berlin',
+  berlinCaption: 'Berlin, where I am completing my MBA at ESMT Berlin.',
 };
 
 export const SELECTED_CV_ACHIEVEMENTS: CareerHighlightMetric[] = [

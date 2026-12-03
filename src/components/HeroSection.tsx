@@ -15,7 +15,7 @@ export function HeroSection() {
 
   return (
     <section id="home" className="border-b border-[#142D30]/12 bg-[#FCFAF5]">
-      <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8 lg:py-20">
+      <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-14">
         {/* Professional identity */}
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-between lg:col-span-7">
@@ -33,7 +33,7 @@ export function HeroSection() {
               </p>
             </div>
 
-            <div className="mt-10 border-t border-[#142D30]/12 pt-8">
+            <div className="mt-8 border-t border-[#142D30]/12 pt-6">
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#experience"
@@ -76,21 +76,21 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="order-first max-w-[280px] sm:max-w-sm lg:order-none lg:col-span-5 lg:max-w-none">
+            {/* UX-008: the approved CV portrait leads; Berlin architecture moves to About as secondary imagery. */}
             <EditorialImage
-              src={PORTFOLIO_ASSETS.heroBerlin}
-              alt="Neoclassical stone building beside a modern glass extension in Berlin"
+              src={PORTFOLIO_ASSETS.headshot}
+              alt="Portrait of Scott Davis in a dark suit and striped tie, smiling, against a white background"
               caption={HERO_CONTENT.imageCaption}
-              fallbackTitle="Berlin"
-              aspectClassName="aspect-[4/3] lg:h-full lg:min-h-[420px]"
-              className="h-full"
+              fallbackTitle="Scott Davis"
+              aspectClassName="aspect-[4/3]"
               priority
             />
           </div>
         </div>
 
         {/* Selected accomplishments */}
-        <div className="mt-14 border-t border-[#142D30]/15 pt-10">
+        <div className="mt-10 border-t border-[#142D30]/15 pt-8">
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-sans text-xs font-medium tracking-[0.14em] text-[#315D58]">
               Selected Professional Accomplishments

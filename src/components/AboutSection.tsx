@@ -1,4 +1,4 @@
-import { ABOUT_CONTENT, PORTFOLIO_ASSETS, SITE_PROFILE } from '../data/portfolioContent';
+import { ABOUT_CONTENT, HERO_CONTENT, PORTFOLIO_ASSETS, SITE_PROFILE } from '../data/portfolioContent';
 import { EditorialImage } from './EditorialImage';
 
 export function AboutSection() {
@@ -47,10 +47,10 @@ export function AboutSection() {
           
           <div className="flex flex-col gap-8 lg:col-span-5">
             <EditorialImage
-              src={PORTFOLIO_ASSETS.headshot}
-              alt="Portrait of Scott Davis in a dark suit and striped tie, smiling, against a white background"
-              caption="Scott Davis · Berlin"
-              fallbackTitle="Scott Davis"
+              src={PORTFOLIO_ASSETS.heroBerlin}
+              alt="Neoclassical stone building beside a modern glass extension in Berlin"
+              caption={HERO_CONTENT.berlinCaption}
+              fallbackTitle="Berlin"
               aspectClassName="aspect-[4/3]"
             />
 
