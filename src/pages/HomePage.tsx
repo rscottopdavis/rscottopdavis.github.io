@@ -25,7 +25,6 @@ export function HomePage() {
             <EditorialImage
               src={PORTFOLIO_ASSETS.headshot}
               alt="Portrait of Scott Davis in a dark suit and striped tie, smiling, against a white background"
-              caption={HERO_CONTENT.imageCaption}
               fallbackTitle="Scott Davis"
               aspectClassName="aspect-[4/3]"
               priority

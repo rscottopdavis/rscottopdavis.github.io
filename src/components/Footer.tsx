@@ -28,7 +28,7 @@ export function Footer() {
           <p>© 2026 {SITE_PROFILE.name}</p>
           <p>
             The{' '}
-            <a href={IEL_LINKS.portfolio} target="_blank" rel="noopener noreferrer" className={`underline underline-offset-4 ${linkClass}`}>
+            <a href={IEL_LINKS.gateway} className={`underline underline-offset-4 ${linkClass}`}>
               Intelligent Enterprise Lab
             </a>{' '}
             uses a fictional company and synthetic data.

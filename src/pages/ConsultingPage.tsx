@@ -8,11 +8,11 @@ export function ConsultingPage() {
   return (
     <section id="consulting" className="bg-[#F5F1E8]">
       <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8 lg:py-16">
-        <PageIntro label="Consulting & Transformation Portfolio" title="Six cases, labelled by origin">
+        <PageIntro label="Consulting & Transformation Portfolio" title="Selected transformation case studies">
           <p>
-            Each case is labelled by origin: professional experience, academic consulting at ESMT Berlin, or an
-            independent project. Each also says what kind of result it reports, so realized outcomes, recommendations
-            and prototypes are never mixed. Client and employer details are shared only where cleared for publication.
+            Each case says where it comes from (professional experience, academic consulting at ESMT Berlin or an
+            independent project) and what kind of result it reports. Client and employer details are shared only where
+            cleared for publication.
           </p>
         </PageIntro>
 

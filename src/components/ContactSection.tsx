@@ -87,7 +87,7 @@ export function ContactSection() {
                 <div className="border-b border-[#142D30]/10 pb-4">
                   <dt className="text-xs font-medium text-[#315D58]">Based in</dt>
                   <dd className="mt-1 text-xs leading-relaxed text-[#142D30]">
-                    {SITE_PROFILE.location} · {SITE_PROFILE.academicAffiliation}
+                    {SITE_PROFILE.location}
                   </dd>
                 </div>
 
@@ -95,13 +95,10 @@ export function ContactSection() {
                   <dt className="text-xs font-medium text-[#315D58]">Independent applied AI project</dt>
                   <dd className="mt-1">
                     <a
-                      href={IEL_LINKS.portfolio}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={IEL_LINKS.gateway}
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-[#142D30] underline decoration-[#D8B77A] underline-offset-4 hover:text-[#315D58]"
                     >
                       <span>The Intelligent Enterprise Lab</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </dd>
                 </div>

@@ -9,7 +9,8 @@ import headshotImg from '../assets/images/scott_davis_headshot.jpg';
  * - Titles, dates and accomplishments follow the owner's CV (master reference: Scott_Davis_CV_Dec_2026,
  *   kept outside this repository). They are owner-reported,
  *   not independently checked, and are never mixed with fictional IEL results.
- * - Lano: named in the experience timeline as a part-time role alongside the MBA.
+ * - Lano: named in the experience timeline with its actual title (UX-040: no part-time label or badge; the
+ *   About text still says the role runs alongside the MBA).
  *   Partner-network scale, adoption and conversion figures stay unpublished until the
  *   owner confirms disclosure. Consulting case 01 stays anonymized.
  * - MBA consulting client: anonymized ("an established consumer-products company") until
@@ -82,13 +83,6 @@ export interface IelBusinessChallenge {
   capability: string;
 }
 
-export interface IelDistinctionLayer {
-  index: string;
-  classification: string;
-  description: string;
-  boundaryNote: string;
-}
-
 export const PORTFOLIO_ASSETS = {
   heroBerlin: heroBerlinImg,
   ielDesk: ielStrategyDeskImg,
@@ -96,8 +90,9 @@ export const PORTFOLIO_ASSETS = {
 };
 
 export const IEL_LINKS = {
+  /** UX-041: every personal-site entry into the lab goes to the gateway page first; only the gateway opens the lab. */
+  gateway: '/enterprise-lab/',
   portfolio: 'https://scottdavis.de/iel-portfolio/',
-  commandCenter: 'https://iel-command-center.streamlit.app/',
 };
 
 export const SITE_PROFILE = {
@@ -105,7 +100,7 @@ export const SITE_PROFILE = {
   positioning: 'Commercial Strategy · Business Transformation · Applied AI',
   location: 'Berlin, Germany',
   academicAffiliation: 'MBA Candidate, ESMT Berlin',
-  email: 'scott.davis@esmt.berlin',
+  email: 'scottopdavis@gmail.com',
   /** Public CV: the owner-approved, sanitized PDF. The release guard blocks publication until its hash is approved. */
   cvPdf: '/cv/Scott_Davis_CV.pdf',
   cvDownloadName: 'Scott_Davis_CV.pdf',
@@ -120,15 +115,14 @@ export const SITE_PROFILE = {
 export const HERO_CONTENT = {
   headline: 'Commercial Strategy. Business Transformation. Applied AI.',
   lead: 'I bring 10+ years of commercial leadership to helping organizations grow internationally, align teams and turn strategy into execution. Now completing my MBA at ESMT Berlin, I explore how practical AI can strengthen business performance.',
-  imageCaption: 'Scott Davis · Commercial leader and MBA candidate, ESMT Berlin',
   berlinCaption: 'Berlin, where I am completing my MBA at ESMT Berlin.',
 };
 
 /** The three destinations a visitor chooses between on the home page (equal weight by design). */
 export const HOME_DESTINATIONS = [
   { label: 'Experience & CV', detail: 'Career, education and the full CV', href: '/experience/' },
-  { label: 'Consulting Portfolio', detail: 'Six cases, labelled by origin', href: '/consulting/' },
-  { label: 'Intelligent Enterprise Lab', detail: 'Independent applied AI project', href: '/enterprise-lab/' },
+  { label: 'Consulting Portfolio', detail: 'Selected transformation case studies', href: '/consulting/' },
+  { label: 'Intelligent Enterprise Lab', detail: 'What it is and how to explore it', href: '/enterprise-lab/' },
 ];
 
 export const SELECTED_CV_ACHIEVEMENTS: CareerHighlightMetric[] = [
@@ -204,10 +198,9 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
   {
     id: 'lano-software',
     period: '06/26 – Present',
-    role: 'Commercial Operations, Sales & Business Development (Part-time)',
+    role: 'Commercial Operations, Sales & Business Development',
     organization: 'Lano Software GmbH',
     organizationNote: 'Global hiring platform',
-    engagement: 'Part-time, alongside the full-time MBA',
     location: 'Berlin, Germany',
     category: 'Commercial & Operations',
     scope:
@@ -415,7 +408,7 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
     },
     note: 'Independent project on a fictional company with synthetic data; kept separate from career results.',
     links: [
-      { label: 'Explore the Intelligent Enterprise Lab', href: IEL_LINKS.portfolio },
+      { label: 'What the lab is and how to explore it', href: IEL_LINKS.gateway },
     ],
   },
   {
@@ -474,76 +467,48 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
   },
 ];
 
+/*
+ * Sprint 4 gateway (UX-035, UX-041, UX-043): the public entry into the lab for a first-time visitor. It says what the lab
+ * is, that the company is fictional, what it shows and how to start, then offers one button into the lab. Exact counts,
+ * sources, test results and limitations stay on the lab's own case and evidence pages.
+ */
 export const ENTERPRISE_LAB_CONTENT = {
   sectionLabel: 'Independent applied AI project',
   title: 'The Intelligent Enterprise Lab',
-  subtitle: 'Commercial decisions · Workflow coordination · AI governance · Institutional knowledge',
   overview:
-    'The Intelligent Enterprise Lab is an independent applied innovation project exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible. Designed from a business leader’s perspective, it brings together commercial strategy, organizational design and practical AI implementation.',
-  hostingNote:
-    'Interactive prototypes run on synthetic data. Free-hosted applications may take a little time to start after inactivity.',
-  demonstrations:
-    'The public demonstrations run on synthetic data. They include Chord (governed commercial decisions), Tempo (accountable follow-up), Soundcheck (AI-assurance evidence) and Echo (retrieves source-cited evidence from company documents rather than generating answers). The Enterprise Command Center brings them together in one guided journey. Harmony, a proposed operating model, is shown as a design, not a working system.',
-  commonChordTitle: 'Common Chord Global: a fictional enterprise',
+    'The Intelligent Enterprise Lab is my independent project on how a business can use practical AI to make better decisions, coordinate work and find the right information, while people stay in charge.',
+  importantToKnow:
+    'This is an independent project. The company and internal data are fictional; the working prototypes are real. Results are illustrative, not measured business impact.',
+  primaryCta: 'Explore the lab',
+  startHint: 'Start with one business challenge and try the tool beside it. Each tool also has a short written example.',
+  hostingNote: 'Some tools run on free hosting and may take up to a minute to start after inactivity.',
+  commonChordTitle: 'Common Chord Global: a fictional company',
   commonChordDescription:
-    'Every scenario runs on Common Chord Global, an entirely fictional enterprise with synthetic internal data. It is not a real company, and nothing in the lab uses employer or client information. Humans make every decision; prototypes simulate tasks and do not approve real transactions.',
-  businessChallengesHeading: 'Business challenges explored',
+    'All examples use Common Chord Global, an invented international services company. It is not a real company, and nothing in the lab uses employer or client information. People make every decision; the tools simulate tasks and never approve real transactions.',
+  businessChallengesHeading: 'What the lab shows',
   businessChallenges: [
     {
       index: '01',
-      challenge: 'Fragmented commercial decision-making',
+      challenge: 'Better commercial decisions',
       capability:
-        'Connecting pricing, policy and account signals into transparent, reviewable decisions rather than black-box automation.',
+        'Compare service partners, understand profitability and see which person should review a quote.',
     },
     {
       index: '02',
-      challenge: 'Governance & human accountability',
+      challenge: 'Clear follow-up and responsibility',
       capability:
-        'Designing explicit human checkpoints, escalation rules and audit trails for commercial teams.',
+        'See who needs to do what after a decision, and how teams and decision responsibilities could be organized.',
     },
     {
       index: '03',
-      challenge: 'Accessible institutional knowledge',
+      challenge: 'Finding trusted company knowledge',
       capability:
-        'Retrieving source-cited evidence from company documents so teams can see exactly where information comes from.',
-    },
-  ] as IelBusinessChallenge[],
-  distinctionHeading: 'A clear line between my career record and the lab',
-  distinctionLayers: [
-    {
-      index: '01',
-      classification: 'Professional accomplishments',
-      description:
-        'Results from my roles at Silver City Brewery, Ackley Brands and 2 Towns Ciderhouse, as stated in my CV.',
-      boundaryNote: 'Owner-reported career history',
-    },
-    {
-      index: '02',
-      classification: 'Working prototypes',
-      description:
-        'Interactive applications in the public IEL portfolio that test commercial and organizational workflows.',
-      boundaryNote: 'Live demonstrations',
-    },
-    {
-      index: '03',
-      classification: 'Proposed operating models',
-      description:
-        'Governance designs covering decision rights, cross-functional handoffs and human review.',
-      boundaryNote: 'Design proposals',
+        'Find relevant passages in approved documents and see exactly where each one comes from.',
     },
     {
       index: '04',
-      classification: 'Synthetic scenarios',
-      description:
-        'Exercises on Common Chord Global’s synthetic data, exploring trade-offs without real company data.',
-      boundaryNote: 'Fictional enterprise · Synthetic data',
+      challenge: 'Testing AI before relying on it',
+      capability: 'See how AI-assisted decisions were tested, and what those tests cannot establish.',
     },
-    {
-      index: '05',
-      classification: 'Hypothetical benefits',
-      description:
-        'Illustrative upside modeled inside the fictional company, kept separate from any realized results.',
-      boundaryNote: 'Not measured ROI',
-    },
-  ] as IelDistinctionLayer[],
+  ] as IelBusinessChallenge[],
 };

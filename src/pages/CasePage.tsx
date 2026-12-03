@@ -1,5 +1,5 @@
-import { ArrowLeft, ExternalLink } from 'lucide-react';
-import { CASE_STUDIES, type CaseOutcomeKind, type CaseSections, type CaseStudyPreview } from '../data/portfolioContent';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { CASE_STUDIES, IEL_LINKS, type CaseOutcomeKind, type CaseSections, type CaseStudyPreview } from '../data/portfolioContent';
 import { textLink } from '../components/PageIntro';
 
 const SECTION_ORDER: Array<[keyof CaseSections, string]> = [
@@ -76,16 +76,14 @@ export function CasePage({ study }: { study: CaseStudyPreview }) {
                   <a
                     key={link.href}
                     href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 bg-[#142D30] px-6 py-3.5 text-sm font-medium text-[#FCFAF5] transition-colors hover:bg-[#315D58] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142D30]"
                   >
                     <span>{link.label}</span>
-                    <ExternalLink className="h-4 w-4 text-[#D8B77A]" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-[#D8B77A]" aria-hidden="true" />
                   </a>
                 ))}
-                <a href="/enterprise-lab/" className={`self-center text-sm font-medium text-[#142D30] ${textLink}`}>
-                  Lab overview on this site
+                <a href={IEL_LINKS.portfolio} className={`self-center text-sm font-medium text-[#142D30] ${textLink}`}>
+                  Go straight to the lab
                 </a>
               </div>
             )}

@@ -12,6 +12,9 @@ const FORBIDDEN = [
   // The only PDF the site may reference is the public CV, and only once its exact bytes are owner-approved (below).
   { label: 'PDF reference', re: /(?<!Scott_Davis_CV)\.pdf\b/i },
   { label: 'AI Studio CV asset path', re: /aistudio/i },
+  // Sprint 4: the public contact is the owner-confirmed Gmail address (UX-039); no part-time role label (UX-040)
+  { label: 'retired ESMT contact email (use scottopdavis@gmail.com)', re: /scott\.davis@esmt\.berlin/i },
+  { label: 'part-time role label (UX-040)', re: /\(Part-time\)|Part-time, alongside/ },
   // Unapproved disclosures
   { label: 'client name pending permission (Vorwerk)', re: /vorwerk/i },
   { label: 'unapproved Lano network scale', re: /170\+?\s*countr/i },
@@ -32,8 +35,9 @@ const REQUIRED = [
   '<link rel="canonical" href="https://scottdavis.de/" />',
   'Sitemap: https://scottdavis.de/sitemap.xml',
   'https://scottdavis.de/iel-portfolio/',
-  'https://iel-command-center.streamlit.app/',
-  'Part-time, alongside the full-time MBA',
+  // Sprint 4 (UX-041): the gateway is the personal site's entry into the lab; owner-confirmed public email (UX-039).
+  "gateway: '/enterprise-lab/'",
+  'scottopdavis@gmail.com',
   'og:image',
 ];
 
