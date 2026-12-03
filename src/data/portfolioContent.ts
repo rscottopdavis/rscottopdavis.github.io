@@ -248,13 +248,13 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
     scope:
       'Building on 10+ years of commercial experience with corporate strategy, organizational transformation, circular business models and leadership.',
     accomplishments: [
-      '2026 MBA consulting project for an established consumer-products company: evaluated commercial strategy, customer experience and circular business models, and developed recommendations for advisor empowerment and sustainable growth.',
+      'Led a four-person MBA consulting team (2026) for an established European consumer-products company: managed client and stakeholder engagement, coordinated international market research, competitive benchmarking and customer experience analysis, and delivered strategic recommendations with a proposed twelve-month transformation roadmap.',
       'Appointed TEDx ESMT President 2027 and Head of Operations for Generations Talk 2026.',
       'Co-Lead of the ESMT Run Club; member of the ESMT Choir and Net Impact Club.',
     ],
     capabilities: [
       'Corporate & circular strategy',
-      'Management consulting',
+      'Consulting team leadership',
       'Community leadership',
     ],
   },
@@ -362,16 +362,16 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
     id: 'case-sustainability-led-growth',
     index: '02',
     classification: 'Academic consulting',
-    context: 'ESMT Berlin MBA consulting engagement, 2026 · Established consumer-products company',
+    context: 'ESMT Berlin MBA consulting engagement, 2026 · Established European consumer-products company',
     title: 'Sustainability-Led Commercial Growth',
     subtitle: 'Turning sustainability strategy into customer value through advisor empowerment.',
     featured: true,
-    status: 'Full case study in development',
+    status: 'Recommendations delivered',
     summary: [
-      'An established consumer-products company wanted its sustainability strategy to create value that customers can see. As part of an ESMT Berlin MBA consulting team, I helped develop strategic recommendations on how frontline advisors could bring circular and sustainable offerings to customers.',
-      'The recommendations focused on advisor empowerment and on aligning commercial incentives with sustainable growth.',
+      'An established European consumer-products company sought to translate sustainability strategy into meaningful customer value and commercial growth. I led a four-person ESMT Berlin MBA consulting team, managed client and stakeholder engagement, and coordinated international market research, competitive benchmarking and customer experience analysis.',
+      'Drawing on my commercial leadership experience, I led the development of an implementation strategy focused on frontline advisor empowerment, customer demonstrations and credible sustainability communication. Our team delivered strategic recommendations and a proposed twelve-month transformation roadmap.',
     ],
-    note: 'Team consulting engagement: strategic recommendations only. Client details are withheld for confidentiality.',
+    note: 'Team consulting engagement. Recommendations received positive feedback from commercial stakeholders. Subsequent implementation and realized outcomes have not been established. Client details are withheld for confidentiality.',
   },
   {
     id: 'case-ai-enabled-enterprise',
@@ -434,7 +434,7 @@ export const ENTERPRISE_LAB_CONTENT = {
   overview:
     'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible. I designed it from a business leader’s perspective: each prototype starts from a commercial or organizational problem, not from the technology.',
   demonstrations:
-    'Ten public demonstrations, including Chord (governed commercial decisions), Tempo (accountable follow-up), Soundcheck (AI-assurance evidence), Echo (source-cited knowledge retrieval) and the Enterprise Command Center, which brings them together in one place.',
+    'Ten public demonstrations, including Chord (governed commercial decisions), Tempo (accountable follow-up), Soundcheck (AI-assurance evidence), Echo (retrieves source-cited evidence from company documents rather than generating answers) and the Enterprise Command Center, which brings them together in one place.',
   commonChordTitle: 'Common Chord Global: a fictional enterprise',
   commonChordDescription:
     'Every scenario runs on Common Chord Global, an entirely fictional enterprise with synthetic internal data. It is not a real company, and nothing in the lab uses employer or client information. Humans make every decision; prototypes simulate tasks and do not approve real transactions.',
@@ -456,7 +456,7 @@ export const ENTERPRISE_LAB_CONTENT = {
       index: '03',
       challenge: 'Accessible institutional knowledge',
       capability:
-        'Retrieving source-cited answers from company documents so teams can see where information comes from.',
+        'Retrieving source-cited evidence from company documents so teams can see exactly where information comes from.',
     },
   ] as IelBusinessChallenge[],
   distinctionHeading: 'A clear line between my career record and the lab',
