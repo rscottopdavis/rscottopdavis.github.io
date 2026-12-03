@@ -1,18 +1,21 @@
 import heroBerlinImg from '../assets/images/hero_berlin.jpg';
 import ielStrategyDeskImg from '../assets/images/iel_strategy_desk.jpg';
-import executiveStudyImg from '../assets/images/executive_study.jpg';
+import headshotImg from '../assets/images/scott_davis_headshot.jpg';
 
 /*
  * Public website content.
  *
  * Publication rules:
- * - Titles, dates and accomplishments follow the owner's CV. They are owner-reported,
+ * - Titles, dates and accomplishments follow the owner's CV (master reference: Scott_Davis_CV_Dec_2026,
+ *   kept outside this repository). They are owner-reported,
  *   not independently checked, and are never mixed with fictional IEL results.
  * - Lano: named in the experience timeline as a part-time role alongside the MBA.
  *   Partner-network scale, adoption and conversion figures stay unpublished until the
  *   owner confirms disclosure. Consulting case 01 stays anonymized.
  * - MBA consulting client: anonymized ("an established consumer-products company") until
  *   the client confirms permission. No implementation or realized impact is claimed.
+ * - Lano reported savings and partner/adoption/conversion figures from the private CV are not
+ *   published. The headshot is the original CV photograph, cropped and resized only.
  */
 
 export interface CapabilityPillar {
@@ -83,7 +86,7 @@ export interface IelDistinctionLayer {
 export const PORTFOLIO_ASSETS = {
   heroBerlin: heroBerlinImg,
   ielDesk: ielStrategyDeskImg,
-  executiveStudy: executiveStudyImg,
+  headshot: headshotImg,
 };
 
 export const IEL_LINKS = {
@@ -101,7 +104,7 @@ export const SITE_PROFILE = {
   linkedinLabel: 'linkedin.com/in/scottopdavis',
   languages: [
     { language: 'English', proficiency: 'Native' },
-    { language: 'German', proficiency: 'Intermediate' },
+    { language: 'German', proficiency: 'Intermediate, B1' },
   ],
 };
 
@@ -123,7 +126,7 @@ export const SELECTED_CV_ACHIEVEMENTS: CareerHighlightMetric[] = [
     figure: '$4.7M',
     label: 'New revenue in 2024',
     context:
-      'Silver City Brewery: built a coaching and accountability culture across sales while leading Sales & Marketing.',
+      'Silver City Brewery: led an 11-person Sales & Marketing team, building a culture of coaching, accountability and shared success.',
   },
   {
     figure: '−18% OpEx',
@@ -135,7 +138,7 @@ export const SELECTED_CV_ACHIEVEMENTS: CareerHighlightMetric[] = [
     figure: '50 states · 13 markets',
     label: 'Post-acquisition expansion',
     context:
-      'Ackley Brands: led business development for a major portfolio after acquisition, adding partnerships in Sweden and Japan.',
+      'Ackley Brands: led post-acquisition commercial integration and an international multi-brand portfolio, adding partnerships in Sweden and Japan.',
   },
   {
     figure: '1,177%',
@@ -165,14 +168,14 @@ export const CORE_CAPABILITIES: CapabilityPillar[] = [
     title: 'People Leadership & Team Development',
     summary:
       'Leading through service, trust and clear accountability, and building coaching cultures and enablement programs that lift retention and performance.',
-    evidence: '50+ employees trained · +20% retention · +33% sales',
+    evidence: '11-person Sales & Marketing team · four-person MBA consulting team · 50+ employees trained',
   },
   {
     index: '04',
     title: 'Applied AI & Technology Adoption',
     summary:
       'Introducing practical AI where it solves real commercial friction, with clear information ownership, human review and attention to adoption.',
-    evidence: 'AI-assisted pricing workflow in practice · The Intelligent Enterprise Lab',
+    evidence: 'AI-assisted digital pricing infrastructure in practice · Founder, The Intelligent Enterprise Lab',
   },
 ];
 
@@ -181,9 +184,9 @@ export const ABOUT_CONTENT = {
   heading: 'Service, curiosity and decisive execution across people, strategy and technology.',
   paragraphs: [
     'Service has shaped my career, curiosity drives my growth, and decisiveness turns ideas into action. Across more than ten years of professional experience, from scaling regional territories and national accounts in the United States to international commercial work in Berlin, I have led by building trust, empowering teams and leaving organizations stronger than I found them.',
-    'My career grew from frontline commercial performance into broader business transformation. At 2 Towns Ciderhouse, turning an underdeveloped territory into the highest-revenue region taught me that individual wins only last when they become coaching and team education. At Silver City Brewery and Ackley Brands, that scope expanded to CRM-driven commercial analytics, brand alignment across Sales, Marketing and Production, and bringing teams together through a post-acquisition integration.',
-    'My full-time MBA at ESMT Berlin builds on that operational foundation. Alongside it, I work part-time in Commercial Operations, Sales & Business Development at Lano Software, where I introduced an AI-assisted pricing workflow and work with international partners.',
-    'My interest in applied AI grows out of commercial leadership rather than software engineering. In practice and through my independent Intelligent Enterprise Lab, I focus on how leaders govern technology, align incentives and turn operational information into clearer decisions.',
+    'My career grew from frontline commercial performance into broader business transformation. At 2 Towns Ciderhouse, turning an underdeveloped territory into the highest-revenue region taught me that individual wins only last when they become coaching and team education. At Silver City Brewery, I led an 11-person Sales and Marketing team through a commercial turnaround built on CRM-driven analytics and brand alignment across Sales, Marketing and Production. After the acquisition by Ackley Brands, I led commercial integration and an international multi-brand portfolio.',
+    'My full-time MBA at ESMT Berlin builds on that operational foundation. Alongside it, I work part-time in Commercial Operations, Sales & Business Development at Lano Software, where I designed and implemented AI-assisted digital pricing infrastructure and work with international partners.',
+    'My interest in applied AI grows out of commercial leadership rather than software engineering. In practice and through The Intelligent Enterprise Lab, the independent initiative I founded in 2026, I focus on how leaders govern technology, align incentives and turn operational information into clearer decisions.',
   ],
   leadershipValues: [
     {
@@ -208,7 +211,7 @@ export const ABOUT_CONTENT = {
 };
 
 export const COMMUNITY_INVOLVEMENT = [
-  'TEDx ESMT President 2027',
+  'Co-President, TEDxESMT Berlin 2027',
   'Head of Operations: Generations Talk 2026',
   'ESMT Run Club Co-Lead',
   'ESMT Choir · Net Impact Club',
@@ -218,21 +221,21 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
   {
     id: 'lano-software',
     period: '06/26 – Present',
-    role: 'Commercial Operations, Sales & Business Development',
+    role: 'Commercial Operations, Sales & Business Development (Part-time)',
     organization: 'Lano Software GmbH',
     organizationNote: 'Global hiring platform',
     engagement: 'Part-time, alongside the full-time MBA',
     location: 'Berlin, Germany',
     category: 'Commercial & Operations',
     scope:
-      'International partner relationships, commercial negotiations, pricing workflow improvement and deal execution across five teams.',
+      'AI-assisted digital pricing infrastructure, international partner relationships, commercial negotiations and deal execution across five teams.',
     accomplishments: [
-      'Challenged existing pricing workflows by introducing an AI-enabled pricing process, strengthening cross-team consistency.',
+      'Designed and implemented AI-assisted digital pricing infrastructure, strengthening cross-team consistency and enabling more reliable quoting, margin management and billing verification.',
       'Manage international partner relationships, strategic partnerships, commercial negotiations and new business development.',
       'Coordinate pricing, contract negotiations and commercial execution across five teams.',
     ],
     capabilities: [
-      'Pricing governance & AI workflow adoption',
+      'AI-assisted pricing infrastructure',
       'International partner networks',
       'Cross-functional commercial execution',
     ],
@@ -249,7 +252,7 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
       'Building on 10+ years of commercial experience with corporate strategy, organizational transformation, circular business models and leadership.',
     accomplishments: [
       'Led a four-person MBA consulting team (2026) for an established European consumer-products company: managed client and stakeholder engagement, coordinated international market research, competitive benchmarking and customer experience analysis, and delivered strategic recommendations with a proposed twelve-month transformation roadmap.',
-      'Appointed TEDx ESMT President 2027 and Head of Operations for Generations Talk 2026.',
+      'Co-President, TEDxESMT Berlin 2027, and Head of Operations for Generations Talk 2026.',
       'Co-Lead of the ESMT Run Club; member of the ESMT Choir and Net Impact Club.',
     ],
     capabilities: [
@@ -257,6 +260,21 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
       'Consulting team leadership',
       'Community leadership',
     ],
+  },
+  {
+    id: 'intelligent-enterprise-lab',
+    period: '2026 – Present',
+    role: 'Founder',
+    organization: 'The Intelligent Enterprise Lab',
+    organizationNote: 'Independent applied innovation initiative',
+    location: 'Berlin, Germany',
+    category: 'Commercial & Operations',
+    scope:
+      'Exploring enterprise AI adoption from a business leader’s perspective, using a fictional enterprise with synthetic data.',
+    accomplishments: [
+      'Founded an independent applied innovation initiative and developed 10 public demonstrations covering commercial intelligence, organizational knowledge, AI governance and workflow coordination.',
+    ],
+    capabilities: ['Applied AI', 'AI governance', 'Operating model design'],
   },
   {
     id: 'ackley-brands',
@@ -267,11 +285,11 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
     location: 'Seattle, WA, USA',
     category: 'Commercial & Operations',
     scope:
-      'Post-acquisition commercial integration, stewardship of the highest-margin portfolio and international market expansion.',
+      'Post-acquisition commercial integration and leadership of an international multi-brand portfolio.',
     accomplishments: [
+      'Led post-acquisition commercial integration, bringing teams together, creating joint goals and rebuilding trust while aligning sales, marketing, systems and distributor networks.',
+      'Directed business development and international expansion for a multi-brand portfolio representing the majority of company revenue, distributed across 50 U.S. states and 13 international markets, including new partnerships in Sweden and Japan.',
       'Promoted following Silver City’s acquisition, recognized for leading the company’s highest-margin portfolio and delivering strong commercial performance.',
-      'Brought teams together through a challenging acquisition, creating joint goals and rebuilding trust while integrating sales, marketing, systems and distributor networks.',
-      'Piloted business development and international expansion for a major revenue-generating portfolio distributed across 50 U.S. states and 13 international markets, including new partnerships in Sweden and Japan.',
     ],
     capabilities: [
       'Post-acquisition integration',
@@ -284,16 +302,16 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
     period: '08/23 – 01/25',
     role: 'Director of Sales & Marketing',
     organization: 'Silver City Brewery',
-    organizationNote: 'A top U.S. craft brewery',
+    organizationNote: 'Award-winning U.S. craft brewery',
     location: 'Seattle, WA, USA',
     category: 'Commercial & Operations',
     scope:
-      'Leading Sales and Marketing, aligning teams with Production, using CRM analytics for cost discipline and managing strategic key accounts.',
+      'Leading an 11-person Sales and Marketing team, aligning teams with Production, using CRM analytics for cost discipline and managing strategic key accounts.',
     accomplishments: [
-      'Built a culture of coaching, accountability and shared success, developing sales talent while driving $4.7M in new revenue in 2024.',
+      'Led an 11-person Sales and Marketing team, building a culture of coaching, accountability and shared success while driving $4.7M in new revenue in 2024.',
       'Used CRM analytics and performance insights to identify commercial inefficiencies, refine sales strategy and reduce operating expenses by 18%.',
-      'United Sales, Marketing and Production around a shared brand vision, launching a rebranding initiative that raised market awareness by 50%.',
-      'Cultivated long-term strategic customer relationships, securing contracts representing 63% of repeat business.',
+      'United Sales, Marketing and Production around a shared brand vision, launching a cross-functional rebranding initiative that raised market awareness by 50%.',
+      'Cultivated long-term strategic customer relationships through trust and collaborative problem-solving, securing contracts representing 63% of repeat business.',
     ],
     capabilities: [
       'Commercial turnaround & cost discipline',
@@ -306,7 +324,7 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
     period: '08/19 – 08/23',
     role: 'Regional Sales Lead & National Account Manager',
     organization: '2 Towns Ciderhouse',
-    organizationNote: 'Largest craft cider in the U.S.',
+    organizationNote: 'Leading U.S. craft cider producer',
     location: 'Seattle, WA, USA',
     category: 'Commercial & Operations',
     scope:
@@ -314,8 +332,7 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
     accomplishments: [
       'Transformed an underdeveloped territory into the company’s highest-revenue region, with 1,177% sales growth over two years.',
       'Strengthened strategic relationships with national accounts, generating $2.7M in additional revenue in 2022.',
-      'Turned individual sales success into team-wide improvement through education programs for 50+ employees that increased retention by 20% and sales by 33%.',
-      'Appointed Regional Sales Lead & National Account Manager based on top-ranked growth performance and the ability to scale repeatable sales systems.',
+      'Turned individual sales success into team-wide improvement, developing training programs for 50+ employees that contributed to a 20% increase in retention and 33% sales growth.',
     ],
     capabilities: [
       'Go-to-market scaling',
@@ -326,7 +343,7 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
   {
     id: 'berklee',
     period: '08/09 – 12/12',
-    role: 'Bachelor of Music, Contemporary Writing and Production; Film Scoring',
+    role: 'Bachelor of Music, Contemporary Writing and Production; Film Scoring (Cum Laude)',
     organization: 'Berklee College of Music',
     location: 'Boston, MA, USA',
     category: 'Education',
@@ -395,12 +412,15 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
     id: 'case-post-acquisition-integration',
     index: '04',
     classification: 'Professional experience',
-    context: 'Ackley Brands / Silver City Brewery',
-    title: 'Post-Acquisition Integration',
-    status: 'Full case study in development',
+    context: 'Silver City Brewery / Ackley Brands — 2023–2026',
+    title: 'Commercial Turnaround & Post-Acquisition Integration',
+    status: 'Case study',
     summary: [
-      'Bringing commercial teams together after an acquisition requires more than integrating systems. This case explores alignment across sales, marketing, distribution and commercial operations, including shared priorities, trust-building and continuity of execution.',
+      'As Director of Sales & Marketing at Silver City Brewery, I addressed declining brand momentum and portfolio performance through brand revitalization, portfolio optimization, data-driven planning and structured employee development.',
+      'Leading an 11-person Sales and Marketing team, my approach centered on measurable freedom: clear objectives, accountability and coaching combined with individual autonomy.',
+      'In 2024, the business generated $4.7 million in new revenue while operating expenses declined by 18%. Following the acquisition, I led commercial integration activities, strengthened cross-functional communication and maintained strategic customer relationships. I was promoted to Director of Business Development, with expanded international commercial responsibilities.',
     ],
+    note: 'Financial outcomes relate to the pre-acquisition Silver City period. Post-acquisition responsibilities and career progression are distinct outcomes.',
   },
   {
     id: 'case-international-commercial-expansion',
@@ -432,7 +452,7 @@ export const ENTERPRISE_LAB_CONTENT = {
   title: 'The Intelligent Enterprise Lab',
   subtitle: 'Commercial decisions · Workflow coordination · AI governance · Institutional knowledge',
   overview:
-    'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible. I designed it from a business leader’s perspective: each prototype starts from a commercial or organizational problem, not from the technology.',
+    'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible. I founded it in 2026 and designed it from a business leader’s perspective: each prototype starts from a commercial or organizational problem, not from the technology.',
   demonstrations:
     'Ten public demonstrations, including Chord (governed commercial decisions), Tempo (accountable follow-up), Soundcheck (AI-assurance evidence), Echo (retrieves source-cited evidence from company documents rather than generating answers) and the Enterprise Command Center, which brings them together in one place.',
   commonChordTitle: 'Common Chord Global: a fictional enterprise',

@@ -47,10 +47,10 @@ export function AboutSection() {
           
           <div className="flex flex-col gap-8 lg:col-span-5">
             <EditorialImage
-              src={PORTFOLIO_ASSETS.executiveStudy}
-              alt="Quiet study interior with an oak table and dark teal armchairs"
-              caption="Calm, candid, people-centered leadership."
-              fallbackTitle="European Executive Study"
+              src={PORTFOLIO_ASSETS.headshot}
+              alt="Portrait of Scott Davis in a dark suit and striped tie, smiling, against a white background"
+              caption="Scott Davis · Berlin"
+              fallbackTitle="Scott Davis"
               aspectClassName="aspect-[4/3]"
             />
 
@@ -66,7 +66,7 @@ export function AboutSection() {
                 </div>
                 <div className="flex justify-between gap-4 border-b border-[#142D30]/10 pb-2.5">
                   <dt className="text-[#315D58]">Undergraduate</dt>
-                  <dd className="text-right font-medium text-[#142D30]">Berklee College of Music (B.M.)</dd>
+                  <dd className="text-right font-medium text-[#142D30]">Berklee College of Music (B.M., Cum Laude)</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-[#315D58]">Languages</dt>
