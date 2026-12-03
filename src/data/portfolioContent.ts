@@ -59,6 +59,8 @@ export interface CaseStudyPreview {
   classification: Exclude<CaseClassification, 'All'>;
   context: string;
   title: string;
+  subtitle?: string;
+  featured?: boolean;
   status: string;
   summary: string[];
   note?: string;
@@ -348,6 +350,7 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
     classification: 'Professional experience',
     context: 'Global B2B technology company',
     title: 'Digital Commercial Transformation',
+    featured: true,
     status: 'Case preview',
     summary: [
       'Fragmented partner pricing and inconsistent documentation created uncertainty for commercial and billing teams. I designed an AI-assisted digital rate-card process that standardized partner-maintained pricing and connected it to internal quoting and billing verification.',
@@ -356,58 +359,27 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
     note: 'Lesson: earlier involvement from Business Intelligence would have supported broader integration and impact measurement.',
   },
   {
-    id: 'case-post-acquisition-integration',
+    id: 'case-sustainability-led-growth',
     index: '02',
-    classification: 'Professional experience',
-    context: 'Ackley Brands / Silver City Brewery',
-    title: 'Post-Acquisition Integration',
-    status: 'Full case study in development',
-    summary: [
-      'Bringing commercial teams together after an acquisition requires more than integrating systems. This case explores alignment across sales, marketing, distribution and commercial operations, including shared priorities, trust-building and continuity of execution.',
-    ],
-  },
-  {
-    id: 'case-international-commercial-expansion',
-    index: '03',
-    classification: 'Professional experience',
-    context: 'Consumer goods and international distribution',
-    title: 'International Commercial Expansion',
-    status: 'Full case study in development',
-    summary: [
-      'Developing new markets requires a repeatable commercial approach: identifying opportunity, establishing partnerships, adapting to local conditions and building sustainable distribution. This case examines my experience growing underdeveloped territories and developing international partnerships.',
-    ],
-  },
-  {
-    id: 'case-circular-business-model',
-    index: '04',
     classification: 'Academic consulting',
-    context: 'ESMT Berlin MBA · Established consumer-products company',
-    title: 'Circular Business Model Transformation',
+    context: 'ESMT Berlin MBA consulting engagement, 2026 · Established consumer-products company',
+    title: 'Sustainability-Led Commercial Growth',
+    subtitle: 'Turning sustainability strategy into customer value through advisor empowerment.',
+    featured: true,
     status: 'Full case study in development',
     summary: [
-      'An established consumer-products business faces the challenge of balancing commercial performance, customer experience and circularity. Our MBA consulting project developed strategic recommendations addressing frontline advisor empowerment and circular business opportunities.',
-      'The work focused on aligning commercial incentives with sustainable growth.',
+      'An established consumer-products company wanted its sustainability strategy to create value that customers can see. As part of an ESMT Berlin MBA consulting team, I helped develop strategic recommendations on how frontline advisors could bring circular and sustainable offerings to customers.',
+      'The recommendations focused on advisor empowerment and on aligning commercial incentives with sustainable growth.',
     ],
-    note: 'Academic consulting project: strategic recommendations only.',
-  },
-  {
-    id: 'case-organizational-alignment-systems',
-    index: '05',
-    classification: 'Academic consulting',
-    context: 'ESMT Berlin MBA',
-    title: 'Organizational Alignment & Systems Thinking',
-    status: 'Full case study in development',
-    summary: [
-      'This case explores how organizational structures, communication and decision rights influence cross-functional alignment. The academic work uses systems thinking to investigate underlying feedback dynamics and develop potential interventions.',
-    ],
-    note: 'Academic analysis: proposed interventions only.',
+    note: 'Team consulting engagement: strategic recommendations only. Client details are withheld for confidentiality.',
   },
   {
     id: 'case-ai-enabled-enterprise',
-    index: '06',
+    index: '03',
     classification: 'Independent applied innovation',
     context: 'The Intelligent Enterprise Lab',
     title: 'The AI‑Enabled Enterprise',
+    featured: true,
     status: 'Live portfolio',
     summary: [
       'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible.',
@@ -418,6 +390,40 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
       { label: 'Explore the portfolio', href: IEL_LINKS.portfolio },
       { label: 'Try the Command Center', href: IEL_LINKS.commandCenter },
     ],
+  },
+  {
+    id: 'case-post-acquisition-integration',
+    index: '04',
+    classification: 'Professional experience',
+    context: 'Ackley Brands / Silver City Brewery',
+    title: 'Post-Acquisition Integration',
+    status: 'Full case study in development',
+    summary: [
+      'Bringing commercial teams together after an acquisition requires more than integrating systems. This case explores alignment across sales, marketing, distribution and commercial operations, including shared priorities, trust-building and continuity of execution.',
+    ],
+  },
+  {
+    id: 'case-international-commercial-expansion',
+    index: '05',
+    classification: 'Professional experience',
+    context: 'Consumer goods and international distribution',
+    title: 'International Commercial Expansion',
+    status: 'Full case study in development',
+    summary: [
+      'Developing new markets requires a repeatable commercial approach: identifying opportunity, establishing partnerships, adapting to local conditions and building sustainable distribution. This case examines my experience growing underdeveloped territories and developing international partnerships.',
+    ],
+  },
+  {
+    id: 'case-organizational-alignment-systems',
+    index: '06',
+    classification: 'Academic consulting',
+    context: 'ESMT Berlin MBA',
+    title: 'Organizational Alignment & Systems Thinking',
+    status: 'Full case study in development',
+    summary: [
+      'This case explores how organizational structures, communication and decision rights influence cross-functional alignment. The academic work uses systems thinking to investigate underlying feedback dynamics and develop potential interventions.',
+    ],
+    note: 'Academic analysis: proposed interventions only.',
   },
 ];
 

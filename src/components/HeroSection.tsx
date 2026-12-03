@@ -11,7 +11,7 @@ import {
 import { EditorialImage } from './EditorialImage';
 
 export function HeroSection() {
-  const featuredCases = CASE_STUDIES.slice(0, 3);
+  const featuredCases = CASE_STUDIES.filter((study) => study.featured);
 
   return (
     <section id="home" className="border-b border-[#142D30]/12 bg-[#FCFAF5]">
@@ -150,7 +150,7 @@ export function HeroSection() {
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="font-sans text-xs font-medium tracking-[0.14em] text-[#315D58]">
-                  Consulting &amp; Transformation Portfolio
+                  Featured Cases
                 </h2>
                 <a
                   href="#consulting"
