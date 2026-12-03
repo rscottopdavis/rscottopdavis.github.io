@@ -6,3 +6,6 @@ coverage/
 .env*
 # Never commit CV source files; only an owner-approved public CV may be added deliberately.
 *.pdf
+
+# Owner-approved public CV (sprint 2, 2026-12-03); guarded by scripts/approved-cv.sha256
+!public/cv/Scott_Davis_CV.pdf

@@ -1,3 +1,4 @@
 # SHA-256 of the owner-approved public CV (public/cv/Scott_Davis_CV.pdf), one per line: <hash>  <note>
 # The release guard refuses to publish any CV PDF whose hash is not listed here.
 # Add a line only after Scott has approved that exact file (visible text, metadata and embedded content checked).
+5d107eb987e62485deb26d9abe6683b177b3f9e1a1940516cf8837b88632a6a0  Scott_Davis_CV.pdf approved by Scott 2026-12-03 (sprint 2)
