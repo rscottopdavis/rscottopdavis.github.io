@@ -1,0 +1,494 @@
+import heroBerlinImg from '../assets/images/hero_berlin.jpg';
+import ielStrategyDeskImg from '../assets/images/iel_strategy_desk.jpg';
+import executiveStudyImg from '../assets/images/executive_study.jpg';
+
+/*
+ * Public website content.
+ *
+ * Publication rules:
+ * - Titles, dates and accomplishments follow the owner's CV. They are owner-reported,
+ *   not independently checked, and are never mixed with fictional IEL results.
+ * - Lano: named in the experience timeline as a part-time role alongside the MBA.
+ *   Partner-network scale, adoption and conversion figures stay unpublished until the
+ *   owner confirms disclosure. Consulting case 01 stays anonymized.
+ * - MBA consulting client: anonymized ("an established consumer-products company") until
+ *   the client confirms permission. No implementation or realized impact is claimed.
+ */
+
+export interface CapabilityPillar {
+  index: string;
+  title: string;
+  summary: string;
+  evidence: string;
+}
+
+export interface CareerHighlightMetric {
+  figure: string;
+  label: string;
+  context: string;
+}
+
+export interface TimelineEntry {
+  id: string;
+  period: string;
+  role: string;
+  organization: string;
+  organizationNote?: string;
+  engagement?: string;
+  location: string;
+  category: 'Commercial & Operations' | 'Education';
+  scope: string;
+  accomplishments: string[];
+  capabilities: string[];
+}
+
+export type CaseClassification =
+  | 'All'
+  | 'Professional experience'
+  | 'Academic consulting'
+  | 'Independent applied innovation';
+
+export interface CaseLink {
+  label: string;
+  href: string;
+}
+
+export interface CaseStudyPreview {
+  id: string;
+  index: string;
+  classification: Exclude<CaseClassification, 'All'>;
+  context: string;
+  title: string;
+  status: string;
+  summary: string[];
+  note?: string;
+  links?: CaseLink[];
+}
+
+export interface IelBusinessChallenge {
+  index: string;
+  challenge: string;
+  capability: string;
+}
+
+export interface IelDistinctionLayer {
+  index: string;
+  classification: string;
+  description: string;
+  boundaryNote: string;
+}
+
+export const PORTFOLIO_ASSETS = {
+  heroBerlin: heroBerlinImg,
+  ielDesk: ielStrategyDeskImg,
+  executiveStudy: executiveStudyImg,
+};
+
+export const IEL_LINKS = {
+  portfolio: 'https://rscottopdavis.github.io/iel-portfolio/',
+  commandCenter: 'https://iel-command-center.streamlit.app/',
+};
+
+export const SITE_PROFILE = {
+  name: 'Scott Davis',
+  positioning: 'Commercial Strategy · Business Transformation · Applied AI',
+  location: 'Berlin, Germany',
+  academicAffiliation: 'MBA Candidate, ESMT Berlin',
+  email: 'scott.davis@esmt.berlin',
+  linkedinUrl: 'https://www.linkedin.com/in/scottopdavis/',
+  linkedinLabel: 'linkedin.com/in/scottopdavis',
+  languages: [
+    { language: 'English', proficiency: 'Native' },
+    { language: 'German', proficiency: 'Intermediate' },
+  ],
+};
+
+export const HERO_CONTENT = {
+  kicker: 'Commercial Strategy · Business Transformation · Applied AI',
+  headline: 'Building better businesses through people, strategy and technology.',
+  lead: 'I bring international commercial leadership experience together with an MBA at ESMT Berlin and a practical approach to business transformation. My work focuses on building stronger commercial systems, aligning people across functions and using technology to make organizations more effective.',
+  primaryCta: 'View Experience & CV',
+  secondaryCta: 'Explore Consulting Portfolio',
+  ielSummaryLabel: 'Flagship independent initiative',
+  ielSummaryTitle: 'The Intelligent Enterprise Lab',
+  ielSummaryCopy:
+    'Working prototypes and operating models exploring how organizations improve commercial decisions, coordinate workflows and govern AI, built around a fictional enterprise with synthetic data.',
+  imageCaption: 'Berlin, where I am completing my MBA at ESMT Berlin.',
+};
+
+export const SELECTED_CV_ACHIEVEMENTS: CareerHighlightMetric[] = [
+  {
+    figure: '$4.7M',
+    label: 'New revenue in 2024',
+    context:
+      'Silver City Brewery: built a coaching and accountability culture across sales while leading Sales & Marketing.',
+  },
+  {
+    figure: '−18% OpEx',
+    label: 'Commercial efficiency',
+    context:
+      'Silver City Brewery: used CRM analytics and performance insights to refine sales strategy and reduce operating expenses.',
+  },
+  {
+    figure: '50 states · 13 markets',
+    label: 'Post-acquisition expansion',
+    context:
+      'Ackley Brands: led business development for a major portfolio after acquisition, adding partnerships in Sweden and Japan.',
+  },
+  {
+    figure: '1,177%',
+    label: 'Territory sales growth',
+    context:
+      '2 Towns Ciderhouse: turned an underdeveloped territory into the highest-revenue region over two years.',
+  },
+];
+
+export const CORE_CAPABILITIES: CapabilityPillar[] = [
+  {
+    index: '01',
+    title: 'Commercial Strategy & International Growth',
+    summary:
+      'Building revenue, pricing discipline and go-to-market partnerships across U.S. national accounts, international market entry and global partner networks.',
+    evidence: '50 U.S. states · 13 international markets · international partner networks',
+  },
+  {
+    index: '02',
+    title: 'Business Transformation & Post-Acquisition Integration',
+    summary:
+      'Translating strategy into execution by aligning Sales, Marketing, Operations and distributor networks through acquisitions and turnarounds.',
+    evidence: 'Ackley Brands integration · Silver City commercial turnaround · MBA consulting',
+  },
+  {
+    index: '03',
+    title: 'People Leadership & Team Development',
+    summary:
+      'Leading through service, trust and clear accountability, and building coaching cultures and enablement programs that lift retention and performance.',
+    evidence: '50+ employees trained · +20% retention · +33% sales',
+  },
+  {
+    index: '04',
+    title: 'Applied AI & Technology Adoption',
+    summary:
+      'Introducing practical AI where it solves real commercial friction, with clear information ownership, human review and attention to adoption.',
+    evidence: 'AI-assisted pricing workflow in practice · The Intelligent Enterprise Lab',
+  },
+];
+
+export const ABOUT_CONTENT = {
+  sectionLabel: '04. About',
+  heading: 'Service, curiosity and decisive execution across people, strategy and technology.',
+  paragraphs: [
+    'Service has shaped my career, curiosity drives my growth, and decisiveness turns ideas into action. Across more than ten years of professional experience, from scaling regional territories and national accounts in the United States to international commercial work in Berlin, I have led by building trust, empowering teams and leaving organizations stronger than I found them.',
+    'My career grew from frontline commercial performance into broader business transformation. At 2 Towns Ciderhouse, turning an underdeveloped territory into the highest-revenue region taught me that individual wins only last when they become coaching and team education. At Silver City Brewery and Ackley Brands, that scope expanded to CRM-driven commercial analytics, brand alignment across Sales, Marketing and Production, and bringing teams together through a post-acquisition integration.',
+    'My full-time MBA at ESMT Berlin builds on that operational foundation. Alongside it, I work part-time in Commercial Operations, Sales & Business Development at Lano Software, where I introduced an AI-assisted pricing workflow and work with international partners.',
+    'My interest in applied AI grows out of commercial leadership rather than software engineering. In practice and through my independent Intelligent Enterprise Lab, I focus on how leaders govern technology, align incentives and turn operational information into clearer decisions.',
+  ],
+  leadershipValues: [
+    {
+      index: '01',
+      title: 'Service & Trust First',
+      detail:
+        'Organizations change when people feel supported and aligned, especially through uncertain integrations.',
+    },
+    {
+      index: '02',
+      title: 'Curiosity Into Action',
+      detail:
+        'Challenging legacy workflows with analytical discipline and practical technology that teams actually adopt.',
+    },
+    {
+      index: '03',
+      title: 'Leaving Teams Stronger',
+      detail:
+        'Building coaching cultures, clear governance and repeatable operating systems that outlast any individual.',
+    },
+  ],
+};
+
+export const COMMUNITY_INVOLVEMENT = [
+  'TEDx ESMT President 2027',
+  'Head of Operations: Generations Talk 2026',
+  'ESMT Run Club Co-Lead',
+  'ESMT Choir · Net Impact Club',
+];
+
+export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
+  {
+    id: 'lano-software',
+    period: '06/26 – Present',
+    role: 'Commercial Operations, Sales & Business Development',
+    organization: 'Lano Software GmbH',
+    organizationNote: 'Global hiring platform',
+    engagement: 'Part-time, alongside the full-time MBA',
+    location: 'Berlin, Germany',
+    category: 'Commercial & Operations',
+    scope:
+      'International partner relationships, commercial negotiations, pricing workflow improvement and deal execution across five teams.',
+    accomplishments: [
+      'Challenged existing pricing workflows by introducing an AI-enabled pricing process, strengthening cross-team consistency.',
+      'Manage international partner relationships, strategic partnerships, commercial negotiations and new business development.',
+      'Coordinate pricing, contract negotiations and commercial execution across five teams.',
+    ],
+    capabilities: [
+      'Pricing governance & AI workflow adoption',
+      'International partner networks',
+      'Cross-functional commercial execution',
+    ],
+  },
+  {
+    id: 'esmt-mba',
+    period: '01/26 – Present',
+    role: 'Master of Business Administration (MBA)',
+    organization: 'ESMT Berlin',
+    organizationNote: 'Full-time program',
+    location: 'Berlin, Germany',
+    category: 'Education',
+    scope:
+      'Building on 10+ years of commercial experience with corporate strategy, organizational transformation, circular business models and leadership.',
+    accomplishments: [
+      '2026 MBA consulting project for an established consumer-products company: evaluated commercial strategy, customer experience and circular business models, and developed recommendations for advisor empowerment and sustainable growth.',
+      'Appointed TEDx ESMT President 2027 and Head of Operations for Generations Talk 2026.',
+      'Co-Lead of the ESMT Run Club; member of the ESMT Choir and Net Impact Club.',
+    ],
+    capabilities: [
+      'Corporate & circular strategy',
+      'Management consulting',
+      'Community leadership',
+    ],
+  },
+  {
+    id: 'ackley-brands',
+    period: '01/25 – 01/26',
+    role: 'Director of Business Development',
+    organization: 'Ackley Brands (Acquired Silver City Brewery)',
+    organizationNote: 'Large international beverage supplier',
+    location: 'Seattle, WA, USA',
+    category: 'Commercial & Operations',
+    scope:
+      'Post-acquisition commercial integration, stewardship of the highest-margin portfolio and international market expansion.',
+    accomplishments: [
+      'Promoted following Silver City’s acquisition, recognized for leading the company’s highest-margin portfolio and delivering strong commercial performance.',
+      'Brought teams together through a challenging acquisition, creating joint goals and rebuilding trust while integrating sales, marketing, systems and distributor networks.',
+      'Piloted business development and international expansion for a major revenue-generating portfolio distributed across 50 U.S. states and 13 international markets, including new partnerships in Sweden and Japan.',
+    ],
+    capabilities: [
+      'Post-acquisition integration',
+      'International expansion',
+      'Portfolio & distributor leadership',
+    ],
+  },
+  {
+    id: 'silver-city',
+    period: '08/23 – 01/25',
+    role: 'Director of Sales & Marketing',
+    organization: 'Silver City Brewery',
+    organizationNote: 'A top U.S. craft brewery',
+    location: 'Seattle, WA, USA',
+    category: 'Commercial & Operations',
+    scope:
+      'Leading Sales and Marketing, aligning teams with Production, using CRM analytics for cost discipline and managing strategic key accounts.',
+    accomplishments: [
+      'Built a culture of coaching, accountability and shared success, developing sales talent while driving $4.7M in new revenue in 2024.',
+      'Used CRM analytics and performance insights to identify commercial inefficiencies, refine sales strategy and reduce operating expenses by 18%.',
+      'United Sales, Marketing and Production around a shared brand vision, launching a rebranding initiative that raised market awareness by 50%.',
+      'Cultivated long-term strategic customer relationships, securing contracts representing 63% of repeat business.',
+    ],
+    capabilities: [
+      'Commercial turnaround & cost discipline',
+      'CRM analytics',
+      'Cross-functional alignment',
+    ],
+  },
+  {
+    id: 'two-towns',
+    period: '08/19 – 08/23',
+    role: 'Regional Sales Lead & National Account Manager',
+    organization: '2 Towns Ciderhouse',
+    organizationNote: 'Largest craft cider in the U.S.',
+    location: 'Seattle, WA, USA',
+    category: 'Commercial & Operations',
+    scope:
+      'Territory growth, national account development and repeatable commercial education for 50+ employees.',
+    accomplishments: [
+      'Transformed an underdeveloped territory into the company’s highest-revenue region, with 1,177% sales growth over two years.',
+      'Strengthened strategic relationships with national accounts, generating $2.7M in additional revenue in 2022.',
+      'Turned individual sales success into team-wide improvement through education programs for 50+ employees that increased retention by 20% and sales by 33%.',
+      'Appointed Regional Sales Lead & National Account Manager based on top-ranked growth performance and the ability to scale repeatable sales systems.',
+    ],
+    capabilities: [
+      'Go-to-market scaling',
+      'National account strategy',
+      'People development & enablement',
+    ],
+  },
+  {
+    id: 'berklee',
+    period: '08/09 – 12/12',
+    role: 'Bachelor of Music, Contemporary Writing and Production; Film Scoring',
+    organization: 'Berklee College of Music',
+    location: 'Boston, MA, USA',
+    category: 'Education',
+    scope: 'Undergraduate degree in composition, production and collaborative creative work.',
+    accomplishments: [],
+    capabilities: ['Structured production', 'Creative collaboration'],
+  },
+];
+
+export const CASE_CLASSIFICATIONS: CaseClassification[] = [
+  'All',
+  'Professional experience',
+  'Academic consulting',
+  'Independent applied innovation',
+];
+
+export const CASE_STUDIES: CaseStudyPreview[] = [
+  {
+    id: 'case-digital-commercial-transformation',
+    index: '01',
+    classification: 'Professional experience',
+    context: 'Global B2B technology company',
+    title: 'Digital Commercial Transformation',
+    status: 'Case preview',
+    summary: [
+      'Fragmented partner pricing and inconsistent documentation created uncertainty for commercial and billing teams. I designed an AI-assisted digital rate-card process that standardized partner-maintained pricing and connected it to internal quoting and billing verification.',
+      'The initiative focused on clear information ownership and stakeholder adoption, enabling more consistent quoting and financial checks.',
+    ],
+    note: 'Lesson: earlier involvement from Business Intelligence would have supported broader integration and impact measurement.',
+  },
+  {
+    id: 'case-post-acquisition-integration',
+    index: '02',
+    classification: 'Professional experience',
+    context: 'Ackley Brands / Silver City Brewery',
+    title: 'Post-Acquisition Integration',
+    status: 'Full case study in development',
+    summary: [
+      'Bringing commercial teams together after an acquisition requires more than integrating systems. This case explores alignment across sales, marketing, distribution and commercial operations, including shared priorities, trust-building and continuity of execution.',
+    ],
+  },
+  {
+    id: 'case-international-commercial-expansion',
+    index: '03',
+    classification: 'Professional experience',
+    context: 'Consumer goods and international distribution',
+    title: 'International Commercial Expansion',
+    status: 'Full case study in development',
+    summary: [
+      'Developing new markets requires a repeatable commercial approach: identifying opportunity, establishing partnerships, adapting to local conditions and building sustainable distribution. This case examines my experience growing underdeveloped territories and developing international partnerships.',
+    ],
+  },
+  {
+    id: 'case-circular-business-model',
+    index: '04',
+    classification: 'Academic consulting',
+    context: 'ESMT Berlin MBA · Established consumer-products company',
+    title: 'Circular Business Model Transformation',
+    status: 'Full case study in development',
+    summary: [
+      'An established consumer-products business faces the challenge of balancing commercial performance, customer experience and circularity. Our MBA consulting project developed strategic recommendations addressing frontline advisor empowerment and circular business opportunities.',
+      'The work focused on aligning commercial incentives with sustainable growth.',
+    ],
+    note: 'Academic consulting project: strategic recommendations only.',
+  },
+  {
+    id: 'case-organizational-alignment-systems',
+    index: '05',
+    classification: 'Academic consulting',
+    context: 'ESMT Berlin MBA',
+    title: 'Organizational Alignment & Systems Thinking',
+    status: 'Full case study in development',
+    summary: [
+      'This case explores how organizational structures, communication and decision rights influence cross-functional alignment. The academic work uses systems thinking to investigate underlying feedback dynamics and develop potential interventions.',
+    ],
+    note: 'Academic analysis: proposed interventions only.',
+  },
+  {
+    id: 'case-ai-enabled-enterprise',
+    index: '06',
+    classification: 'Independent applied innovation',
+    context: 'The Intelligent Enterprise Lab',
+    title: 'The AI‑Enabled Enterprise',
+    status: 'Live portfolio',
+    summary: [
+      'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible.',
+      'It uses Common Chord Global, an entirely fictional enterprise with synthetic internal data. The portfolio includes working interactive prototypes, proposed operating models and bounded evaluation evidence.',
+    ],
+    note: 'Business outcomes are hypothetical, not measured ROI.',
+    links: [
+      { label: 'Explore the portfolio', href: IEL_LINKS.portfolio },
+      { label: 'Try the Command Center', href: IEL_LINKS.commandCenter },
+    ],
+  },
+];
+
+export const ENTERPRISE_LAB_CONTENT = {
+  sectionLabel: '03. Flagship Independent Initiative',
+  title: 'The Intelligent Enterprise Lab',
+  subtitle: 'Commercial decisions · Workflow coordination · AI governance · Institutional knowledge',
+  overview:
+    'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible. I designed it from a business leader’s perspective: each prototype starts from a commercial or organizational problem, not from the technology.',
+  demonstrations:
+    'Ten public demonstrations, including Chord (governed commercial decisions), Tempo (accountable follow-up), Soundcheck (AI-assurance evidence), Echo (source-cited knowledge retrieval) and the Enterprise Command Center, which brings them together in one place.',
+  commonChordTitle: 'Common Chord Global: a fictional enterprise',
+  commonChordDescription:
+    'Every scenario runs on Common Chord Global, an entirely fictional enterprise with synthetic internal data. It is not a real company, and nothing in the lab uses employer or client information. Humans make every decision; prototypes simulate tasks and do not approve real transactions.',
+  businessChallengesHeading: 'Business challenges explored',
+  businessChallenges: [
+    {
+      index: '01',
+      challenge: 'Fragmented commercial decision-making',
+      capability:
+        'Connecting pricing, policy and account signals into transparent, reviewable decisions rather than black-box automation.',
+    },
+    {
+      index: '02',
+      challenge: 'Governance & human accountability',
+      capability:
+        'Designing explicit human checkpoints, escalation rules and audit trails for commercial teams.',
+    },
+    {
+      index: '03',
+      challenge: 'Accessible institutional knowledge',
+      capability:
+        'Retrieving source-cited answers from company documents so teams can see where information comes from.',
+    },
+  ] as IelBusinessChallenge[],
+  distinctionHeading: 'A clear line between my career record and the lab',
+  distinctionLayers: [
+    {
+      index: '01',
+      classification: 'Professional accomplishments',
+      description:
+        'Results from my roles at Silver City Brewery, Ackley Brands and 2 Towns Ciderhouse, as stated in my CV.',
+      boundaryNote: 'Owner-reported career history',
+    },
+    {
+      index: '02',
+      classification: 'Working prototypes',
+      description:
+        'Interactive applications in the public IEL portfolio that test commercial and organizational workflows.',
+      boundaryNote: 'Live demonstrations',
+    },
+    {
+      index: '03',
+      classification: 'Proposed operating models',
+      description:
+        'Governance designs covering decision rights, cross-functional handoffs and human review.',
+      boundaryNote: 'Design proposals',
+    },
+    {
+      index: '04',
+      classification: 'Synthetic scenarios',
+      description:
+        'Exercises on Common Chord Global’s synthetic data, exploring trade-offs without real company data.',
+      boundaryNote: 'Fictional enterprise · Synthetic data',
+    },
+    {
+      index: '05',
+      classification: 'Hypothetical benefits',
+      description:
+        'Illustrative upside modeled inside the fictional company, kept separate from any realized results.',
+      boundaryNote: 'Not measured ROI',
+    },
+  ] as IelDistinctionLayer[],
+};
