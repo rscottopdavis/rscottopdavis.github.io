@@ -13,11 +13,11 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#F5F1E8]/80">
-            <a href="#experience" className={linkClass}>Experience</a>
-            <a href="#consulting" className={linkClass}>Consulting</a>
-            <a href="#enterprise-lab" className={linkClass}>Enterprise Lab</a>
-            <a href="#about" className={linkClass}>About</a>
-            <a href="#contact" className={linkClass}>Contact</a>
+            <a href="/" className={linkClass}>Home</a>
+            <a href="/experience/" className={linkClass}>Experience</a>
+            <a href="/consulting/" className={linkClass}>Consulting</a>
+            <a href="/enterprise-lab/" className={linkClass}>Enterprise Lab</a>
+            <a href="/about/" className={linkClass}>About</a>
             <a href={SITE_PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
               LinkedIn
             </a>

@@ -1,6 +1,7 @@
 // Release guard: fails if the built site (dist/) contains anything that must not be published.
 // Run after `npm run build`: `npm run check:release`.
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const DIST = 'dist';
@@ -8,7 +9,8 @@ const SCAN_ROOTS = [DIST, 'src', 'public', 'index.html', 'README.md'];
 const FORBIDDEN = [
   // Private contact details and the original CV
   { label: 'private phone number', re: /\+?49[\s-]?151|29871526/ },
-  { label: 'PDF reference', re: /\.pdf\b/i },
+  // The only PDF the site may reference is the public CV, and only once its exact bytes are owner-approved (below).
+  { label: 'PDF reference', re: /(?<!Scott_Davis_CV)\.pdf\b/i },
   { label: 'AI Studio CV asset path', re: /aistudio/i },
   // Unapproved disclosures
   { label: 'client name pending permission (Vorwerk)', re: /vorwerk/i },
@@ -58,10 +60,27 @@ for (const root of SCAN_ROOTS.slice(1)) {
 let failures = 0;
 const textExt = new Set(['.html', '.js', '.css', '.txt', '.xml', '.json', '.svg', '.ts', '.tsx', '.md']);
 let corpus = '';
+// Public CV: allowed only at cv/Scott_Davis_CV.pdf and only if its SHA-256 is listed in scripts/approved-cv.sha256,
+// which is updated when the owner approves that exact sanitized file. Any other PDF, or an unapproved CV, fails.
+const CV_PATHS = ['dist/cv/Scott_Davis_CV.pdf', 'public/cv/Scott_Davis_CV.pdf'];
+const approvedCv = new Set(
+  readFileSync('scripts/approved-cv.sha256', 'utf8')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
+    .map((l) => l.split(/\s+/)[0].toLowerCase()),
+);
 for (const f of files) {
   if (extname(f).toLowerCase() === '.pdf') {
-    console.error(`FAIL  PDF file in build: ${f}`);
-    failures++;
+    const rel = f.replaceAll('\\', '/');
+    const hash = createHash('sha256').update(readFileSync(f)).digest('hex');
+    if (!CV_PATHS.includes(rel)) {
+      console.error(`FAIL  PDF file in build: ${f}`);
+      failures++;
+    } else if (!approvedCv.has(hash)) {
+      console.error(`FAIL  public CV not owner-approved: ${f} (sha256 ${hash}); list the hash in scripts/approved-cv.sha256 only after approval`);
+      failures++;
+    }
   }
   if (!textExt.has(extname(f).toLowerCase())) continue;
   const text = readFileSync(f, 'utf8');
@@ -78,6 +97,17 @@ for (const f of files) {
 for (const needle of REQUIRED) {
   if (!corpus.includes(needle)) {
     console.error(`FAIL  missing required content: ${needle}`);
+    failures++;
+  }
+}
+if (corpus.includes('/cv/Scott_Davis_CV.pdf') && !existsSync(CV_PATHS[0])) {
+  console.error('FAIL  the site links to /cv/Scott_Davis_CV.pdf but dist/cv/Scott_Davis_CV.pdf is missing');
+  failures++;
+}
+// Every static route must exist as a real file, so direct loads and refreshes work on GitHub Pages.
+for (const route of ['experience', 'consulting', 'enterprise-lab', 'about']) {
+  if (!existsSync(join(DIST, route, 'index.html'))) {
+    console.error(`FAIL  missing static page dist/${route}/index.html`);
     failures++;
   }
 }

@@ -11,9 +11,9 @@ export function AboutSection() {
             <p className="text-xs font-medium tracking-[0.14em] text-[#315D58]">
               {ABOUT_CONTENT.sectionLabel}
             </p>
-            <h2 className="mt-3 font-editorial text-3xl font-medium leading-[1.2] text-[#142D30] sm:text-4xl">
+            <h1 className="mt-3 font-editorial text-3xl font-medium leading-[1.2] text-[#142D30] sm:text-4xl">
               {ABOUT_CONTENT.heading}
-            </h2>
+            </h1>
 
             <div className="mt-8 max-w-2xl space-y-5 text-[15px] leading-[1.75] text-[#142D30]/85">
               {ABOUT_CONTENT.paragraphs.map((paragraph, index) => (
@@ -23,18 +23,18 @@ export function AboutSection() {
 
             {/* Leadership Philosophy Values */}
             <div className="mt-12 border-t border-[#142D30]/15 pt-10">
-              <h3 className="font-editorial text-xl font-medium text-[#142D30]">
+              <h2 className="font-editorial text-xl font-medium text-[#142D30]">
                 Leadership Philosophy
-              </h3>
+              </h2>
               <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-3">
                 {ABOUT_CONTENT.leadershipValues.map((value) => (
                   <div key={value.index}>
                     <span className="font-mono text-xs tabular-nums text-[#315D58]">
                       {value.index}.
                     </span>
-                    <h4 className="mt-1.5 text-sm font-semibold text-[#142D30]">
+                    <h3 className="mt-1.5 text-sm font-semibold text-[#142D30]">
                       {value.title}
-                    </h4>
+                    </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#142D30]/75">
                       {value.detail}
                     </p>

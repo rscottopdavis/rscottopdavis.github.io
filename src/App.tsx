@@ -1,13 +1,31 @@
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { ExperienceSection } from './components/ExperienceSection';
-import { ConsultingSection } from './components/ConsultingSection';
-import { EnterpriseLabSection } from './components/EnterpriseLabSection';
-import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { ExperiencePage } from './pages/ExperiencePage';
+import { ConsultingPage } from './pages/ConsultingPage';
+import { CasePage } from './pages/CasePage';
+import { EnterpriseLabPage } from './pages/EnterpriseLabPage';
+import { AboutPage } from './pages/AboutPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { CASE_STUDIES } from './data/portfolioContent';
 
-export default function App() {
+/** Each route is a real static file (see src/routes.ts and vite.config.ts); the app only picks the page for the path. */
+function pageFor(path: string) {
+  if (path === '/') return <HomePage />;
+  if (path === '/experience/') return <ExperiencePage />;
+  if (path === '/consulting/') return <ConsultingPage />;
+  if (path === '/enterprise-lab/') return <EnterpriseLabPage />;
+  if (path === '/about/') return <AboutPage />;
+  const caseMatch = path.match(/^\/consulting\/([a-z0-9-]+)\/$/);
+  if (caseMatch) {
+    const study = CASE_STUDIES.find((c) => c.slug === caseMatch[1]);
+    if (study) return <CasePage study={study} />;
+  }
+  return <NotFoundPage />;
+}
+
+export default function App({ path }: { path: string }) {
   return (
     <div className="min-h-screen bg-[#FCFAF5] text-[#142D30]">
       <a
@@ -17,17 +35,11 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Navbar />
+      <Navbar path={path} />
 
-      <main id="main-content">
-        <HeroSection />
-        <ExperienceSection />
-        <ConsultingSection />
-        <EnterpriseLabSection />
-        <AboutSection />
-        <ContactSection />
-      </main>
+      <main id="main-content">{pageFor(path)}</main>
 
+      <ContactSection />
       <Footer />
     </div>
   );

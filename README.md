@@ -1,6 +1,8 @@
 # Scott Davis | Professional website
 
-Source for https://scottdavis.de/: a static single-page site (React, Vite, Tailwind CSS) deployed to GitHub Pages.
+Source for https://scottdavis.de/: a static multi-page site (React, Vite, Tailwind CSS) deployed to GitHub Pages.
+
+Pages: `/`, `/experience/`, `/consulting/` and one page per case (`/consulting/<slug>/`), `/enterprise-lab/`, `/about/`. Routes are listed in `src/routes.ts`; the build writes a real `index.html` for each (plus `404.html`), so direct links and refreshes work without a server. Old single-page anchors (`/#experience`, `/#case-...`) forward to the new pages.
 
 The Intelligent Enterprise Lab is a separate project: https://scottdavis.de/iel-portfolio/
 
@@ -35,4 +37,6 @@ The site is served at **https://scottdavis.de** (activated 3 Dec 2026). The old 
 
 ## Content
 
-All copy lives in `src/data/portfolioContent.ts`. Fonts are bundled locally (no third-party requests). No CV file is published; the site offers a web CV that visitors can print or save as PDF.
+All copy lives in `src/data/portfolioContent.ts`. Fonts are bundled locally (no third-party requests).
+
+**Public CV:** the Experience page links View CV and Download CV to `/cv/Scott_Davis_CV.pdf`. The PDF is not committed until the owner approves the exact sanitized file. To publish it: put the approved file at `public/cv/Scott_Davis_CV.pdf`, add `!public/cv/Scott_Davis_CV.pdf` to `.gitignore`, and add its SHA-256 to `scripts/approved-cv.sha256`. Until then the release guard fails, so the site cannot deploy with an unapproved or missing CV.

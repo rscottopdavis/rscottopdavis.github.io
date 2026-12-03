@@ -16,15 +16,15 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="bg-[#F5F1E8]">
-      <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
+    <section id="contact" className="scroll-mt-20 border-t border-[#142D30]/12 bg-[#F5F1E8] no-print">
+      <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Direct Executive Inquiry */}
           <div className="lg:col-span-7">
             <p className="text-xs font-medium tracking-[0.14em] text-[#315D58]">
-              05. Contact
+              Contact
             </p>
-            <h2 className="mt-3 font-editorial text-3xl font-medium text-[#142D30] sm:text-4xl">
+            <h2 className="mt-3 font-editorial text-3xl font-medium text-[#142D30]">
               Let’s talk
             </h2>
             <p className="mt-4 max-w-2xl text-[15px] leading-[1.75] text-[#142D30]/85">
@@ -92,7 +92,7 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <dt className="text-xs font-medium text-[#315D58]">Flagship initiative</dt>
+                  <dt className="text-xs font-medium text-[#315D58]">Independent applied AI project</dt>
                   <dd className="mt-1">
                     <a
                       href={IEL_LINKS.portfolio}

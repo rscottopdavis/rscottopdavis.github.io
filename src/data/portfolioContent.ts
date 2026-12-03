@@ -18,16 +18,10 @@ import headshotImg from '../assets/images/scott_davis_headshot.jpg';
  *   published. The headshot is the original CV photograph, cropped and resized only.
  */
 
-export interface CapabilityPillar {
-  index: string;
-  title: string;
-  summary: string;
-  evidence: string;
-}
-
 export interface CareerHighlightMetric {
   figure: string;
   label: string;
+  company: string;
   context: string;
 }
 
@@ -45,11 +39,20 @@ export interface TimelineEntry {
   capabilities: string[];
 }
 
-export type CaseClassification =
-  | 'All'
-  | 'Professional experience'
-  | 'Academic consulting'
-  | 'Independent applied innovation';
+export type CaseClassification = 'Professional experience' | 'Academic consulting' | 'Independent project';
+
+/** What kind of result a case reports: kept explicit so realized outcomes, proposals and prototypes are never mixed. */
+export type CaseOutcomeKind = 'Realized outcome' | 'Recommendations delivered' | 'Prototype on synthetic data' | 'Preview';
+
+/** The standard case structure. Sections are optional: a section is shown only where existing, cleared text supports it. */
+export interface CaseSections {
+  businessProblem?: string;
+  myRole?: string;
+  approach?: string;
+  solution?: string;
+  impact?: string;
+  keyLearning?: string;
+}
 
 export interface CaseLink {
   label: string;
@@ -58,8 +61,11 @@ export interface CaseLink {
 
 export interface CaseStudyPreview {
   id: string;
+  slug: string;
   index: string;
-  classification: Exclude<CaseClassification, 'All'>;
+  classification: CaseClassification;
+  outcomeKind: CaseOutcomeKind;
+  sections?: CaseSections;
   context: string;
   title: string;
   subtitle?: string;
@@ -100,6 +106,9 @@ export const SITE_PROFILE = {
   location: 'Berlin, Germany',
   academicAffiliation: 'MBA Candidate, ESMT Berlin',
   email: 'scott.davis@esmt.berlin',
+  /** Public CV: the owner-approved, sanitized PDF. The release guard blocks publication until its hash is approved. */
+  cvPdf: '/cv/Scott_Davis_CV.pdf',
+  cvDownloadName: 'Scott_Davis_CV.pdf',
   linkedinUrl: 'https://www.linkedin.com/in/scottopdavis/',
   linkedinLabel: 'linkedin.com/in/scottopdavis',
   languages: [
@@ -109,85 +118,58 @@ export const SITE_PROFILE = {
 };
 
 export const HERO_CONTENT = {
-  kicker: 'Commercial Strategy · Business Transformation · Applied AI',
-  headline: 'Building better businesses through people, strategy and technology.',
-  lead: 'More than ten years of commercial leadership: I turned an underdeveloped territory into the highest-revenue region, led an 11-person Sales & Marketing team through a commercial turnaround, and directed post-acquisition integration and international expansion. Now completing a full-time MBA at ESMT Berlin, I build commercial systems that align people across functions and put technology to practical use.',
-  primaryCta: 'View Experience & CV',
-  secondaryCta: 'Explore Consulting Portfolio',
-  ielSummaryLabel: 'Flagship independent initiative',
-  ielSummaryTitle: 'The Intelligent Enterprise Lab',
-  ielSummaryCopy:
-    'Working prototypes and operating models exploring how organizations improve commercial decisions, coordinate workflows and govern AI, built around a fictional enterprise with synthetic data.',
+  headline: 'Commercial Strategy. Business Transformation. Applied AI.',
+  lead: 'I bring 10+ years of commercial leadership to helping organizations grow internationally, align teams and turn strategy into execution. Now completing my MBA at ESMT Berlin, I explore how practical AI can strengthen business performance.',
   imageCaption: 'Scott Davis · Commercial leader and MBA candidate, ESMT Berlin',
   berlinCaption: 'Berlin, where I am completing my MBA at ESMT Berlin.',
 };
+
+/** The three destinations a visitor chooses between on the home page (equal weight by design). */
+export const HOME_DESTINATIONS = [
+  { label: 'Experience & CV', detail: 'Career, education and the full CV', href: '/experience/' },
+  { label: 'Consulting Portfolio', detail: 'Six cases, labelled by origin', href: '/consulting/' },
+  { label: 'Intelligent Enterprise Lab', detail: 'Independent applied AI project', href: '/enterprise-lab/' },
+];
 
 export const SELECTED_CV_ACHIEVEMENTS: CareerHighlightMetric[] = [
   {
     figure: '$4.7M',
     label: 'New revenue in 2024',
+    company: 'Silver City Brewery',
     context:
       'Silver City Brewery: led an 11-person Sales & Marketing team, building a culture of coaching, accountability and shared success.',
   },
   {
-    figure: '−18% OpEx',
-    label: 'Commercial efficiency',
+    figure: '−18%',
+    label: 'Lower operating expenses',
+    company: 'Silver City Brewery',
     context:
       'Silver City Brewery: used CRM analytics and performance insights to refine sales strategy and reduce operating expenses.',
   },
   {
     figure: '50 states · 13 markets',
     label: 'Post-acquisition expansion',
+    company: 'Ackley Brands',
     context:
       'Ackley Brands: led post-acquisition commercial integration and an international multi-brand portfolio, adding partnerships in Sweden and Japan.',
   },
   {
     figure: '1,177%',
     label: 'Territory sales growth',
+    company: '2 Towns Ciderhouse, over two years',
     context:
       '2 Towns Ciderhouse: turned an underdeveloped territory into the highest-revenue region over two years.',
   },
 ];
 
-export const CORE_CAPABILITIES: CapabilityPillar[] = [
-  {
-    index: '01',
-    title: 'Commercial Strategy & International Growth',
-    summary:
-      'Building revenue, pricing discipline and go-to-market partnerships across U.S. national accounts, international market entry and global partner networks.',
-    evidence: '50 U.S. states · 13 international markets · international partner networks',
-  },
-  {
-    index: '02',
-    title: 'Business Transformation & Post-Acquisition Integration',
-    summary:
-      'Translating strategy into execution by aligning Sales, Marketing, Operations and distributor networks through acquisitions and turnarounds.',
-    evidence: 'Ackley Brands integration · Silver City commercial turnaround · MBA consulting',
-  },
-  {
-    index: '03',
-    title: 'People Leadership & Team Development',
-    summary:
-      'Leading through service, trust and clear accountability, and building coaching cultures and enablement programs that lift retention and performance.',
-    evidence: '11-person Sales & Marketing team · four-person MBA consulting team · 50+ employees trained',
-  },
-  {
-    index: '04',
-    title: 'Applied AI & Technology Adoption',
-    summary:
-      'Introducing practical AI where it solves real commercial friction, with clear information ownership, human review and attention to adoption.',
-    evidence: 'AI-assisted digital pricing infrastructure in practice · Founder, The Intelligent Enterprise Lab',
-  },
-];
-
 export const ABOUT_CONTENT = {
-  sectionLabel: '04. About',
+  sectionLabel: 'About',
   heading: 'Service, curiosity and decisive execution across people, strategy and technology.',
   paragraphs: [
     'Service has shaped my career, curiosity drives my growth, and decisiveness turns ideas into action. Across more than ten years of professional experience, from scaling regional territories and national accounts in the United States to international commercial work in Berlin, I have led by building trust, empowering teams and leaving organizations stronger than I found them.',
     'My career grew from frontline commercial performance into broader business transformation. At 2 Towns Ciderhouse, turning an underdeveloped territory into the highest-revenue region taught me that individual wins only last when they become coaching and team education. At Silver City Brewery, I led an 11-person Sales and Marketing team through a commercial turnaround built on CRM-driven analytics and brand alignment across Sales, Marketing and Production. After the acquisition by Ackley Brands, I led commercial integration and an international multi-brand portfolio.',
     'My full-time MBA at ESMT Berlin builds on that operational foundation. Alongside it, I work part-time in Commercial Operations, Sales & Business Development at Lano Software, where I designed and implemented AI-assisted digital pricing infrastructure and work with international partners.',
-    'My interest in applied AI grows out of commercial leadership rather than software engineering. In practice and through The Intelligent Enterprise Lab, the independent initiative I founded in 2026, I focus on how leaders govern technology, align incentives and turn operational information into clearer decisions.',
+    'My interest in applied AI grows out of commercial leadership rather than software engineering. In practice and through The Intelligent Enterprise Lab, my independent applied AI project, I focus on how leaders govern technology, align incentives and turn operational information into clearer decisions.',
   ],
   leadershipValues: [
     {
@@ -246,7 +228,7 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
     period: '01/26 – Present',
     role: 'Master of Business Administration (MBA)',
     organization: 'ESMT Berlin',
-    organizationNote: 'Full-time program',
+    organizationNote: 'Full-time program · Class of 2027',
     location: 'Berlin, Germany',
     category: 'Education',
     scope:
@@ -261,21 +243,6 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
       'Consulting team leadership',
       'Community leadership',
     ],
-  },
-  {
-    id: 'intelligent-enterprise-lab',
-    period: '2026 – Present',
-    role: 'Founder',
-    organization: 'The Intelligent Enterprise Lab',
-    organizationNote: 'Independent applied innovation initiative',
-    location: 'Berlin, Germany',
-    category: 'Commercial & Operations',
-    scope:
-      'Exploring enterprise AI adoption from a business leader’s perspective, using a fictional enterprise with synthetic data.',
-    accomplishments: [
-      'Founded an independent applied innovation initiative and developed a portfolio of public interactive demonstrations and operating-model prototypes covering commercial intelligence, organizational knowledge, AI governance and workflow coordination.',
-    ],
-    capabilities: ['Applied AI', 'AI governance', 'Operating model design'],
   },
   {
     id: 'ackley-brands',
@@ -354,18 +321,27 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
   },
 ];
 
-export const CASE_CLASSIFICATIONS: CaseClassification[] = [
-  'All',
-  'Professional experience',
-  'Academic consulting',
-  'Independent applied innovation',
-];
+/** The lab is an independent project, shown beside the CV, never as an employment role. */
+export const INDEPENDENT_PROJECT = {
+  title: 'The Intelligent Enterprise Lab',
+  kind: 'Independent applied AI project',
+  period: '2026 – Present',
+  summary:
+    'An independent applied AI project exploring enterprise AI adoption, with public interactive demonstrations and operating-model prototypes covering commercial intelligence, organizational knowledge, AI governance and workflow coordination, on a fictional company with synthetic data.',
+};
 
+/*
+ * Case structure (Business problem · My role · Approach · Solution / deliverables · Impact or recommendations ·
+ * Key learning) is built only from the case text already published on the site. Where that text does not cover a
+ * section, the section is left out rather than written; the gaps are listed for the owner in docs/SPRINT_2_REVIEW.md.
+ */
 export const CASE_STUDIES: CaseStudyPreview[] = [
   {
     id: 'case-digital-commercial-transformation',
+    slug: 'digital-commercial-transformation',
     index: '01',
     classification: 'Professional experience',
+    outcomeKind: 'Realized outcome',
     context: 'Global B2B technology company',
     title: 'Digital Commercial Transformation',
     featured: true,
@@ -374,12 +350,25 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
       'Fragmented partner pricing and inconsistent documentation created uncertainty for commercial and billing teams. I designed an AI-assisted digital rate-card process that standardized partner-maintained pricing and connected it to internal quoting and billing verification.',
       'The initiative focused on clear information ownership and stakeholder adoption, enabling more consistent quoting and financial checks.',
     ],
-    note: 'Lesson: earlier involvement from Business Intelligence would have supported broader integration and impact measurement.',
+    sections: {
+      businessProblem:
+        'Fragmented partner pricing and inconsistent documentation created uncertainty for commercial and billing teams.',
+      myRole: 'I designed the AI-assisted digital rate-card process.',
+      approach: 'The initiative focused on clear information ownership and stakeholder adoption.',
+      solution:
+        'An AI-assisted digital rate-card process that standardized partner-maintained pricing and connected it to internal quoting and billing verification.',
+      impact: 'More consistent quoting and financial checks.',
+      keyLearning:
+        'Earlier involvement from Business Intelligence would have supported broader integration and impact measurement.',
+    },
+    note: 'Qualitative outcome; no figures are published for this case.',
   },
   {
     id: 'case-sustainability-led-growth',
+    slug: 'sustainability-led-growth',
     index: '02',
     classification: 'Academic consulting',
+    outcomeKind: 'Recommendations delivered',
     context: 'ESMT Berlin MBA consulting engagement, 2026 · Established European consumer-products company',
     title: 'Sustainability-Led Commercial Growth',
     subtitle: 'Turning sustainability strategy into customer value through advisor empowerment.',
@@ -389,30 +378,52 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
       'An established European consumer-products company sought to translate sustainability strategy into meaningful customer value and commercial growth. I led a four-person ESMT Berlin MBA consulting team, managed client and stakeholder engagement, and coordinated international market research, competitive benchmarking and customer experience analysis.',
       'Drawing on my commercial leadership experience, I led the development of an implementation strategy focused on frontline advisor empowerment, customer demonstrations and credible sustainability communication. Our team delivered strategic recommendations and a proposed twelve-month transformation roadmap.',
     ],
-    note: 'Team consulting engagement. Recommendations received positive feedback from commercial stakeholders. Subsequent implementation and realized outcomes have not been established. Client details are withheld for confidentiality.',
+    sections: {
+      businessProblem:
+        'An established European consumer-products company sought to translate sustainability strategy into meaningful customer value and commercial growth.',
+      myRole:
+        'I led a four-person ESMT Berlin MBA consulting team, managed client and stakeholder engagement, and coordinated international market research, competitive benchmarking and customer experience analysis.',
+      approach:
+        'Drawing on my commercial leadership experience, I led the development of an implementation strategy focused on frontline advisor empowerment, customer demonstrations and credible sustainability communication.',
+      solution: 'Strategic recommendations and a proposed twelve-month transformation roadmap.',
+      impact:
+        'Recommendations received positive feedback from commercial stakeholders. Subsequent implementation and realized outcomes have not been established.',
+    },
+    note: 'Team consulting engagement. Client details are withheld for confidentiality.',
   },
   {
     id: 'case-ai-enabled-enterprise',
+    slug: 'ai-enabled-enterprise',
     index: '03',
-    classification: 'Independent applied innovation',
+    classification: 'Independent project',
+    outcomeKind: 'Prototype on synthetic data',
     context: 'The Intelligent Enterprise Lab',
     title: 'The AI‑Enabled Enterprise',
     featured: true,
     status: 'Live portfolio',
     summary: [
-      'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible.',
+      'The Intelligent Enterprise Lab is an independent applied AI project exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible.',
       'It uses Common Chord Global, an entirely fictional enterprise with synthetic internal data. The portfolio includes working interactive prototypes, proposed operating models and bounded evaluation evidence.',
     ],
-    note: 'Business outcomes are hypothetical, not measured ROI.',
+    sections: {
+      businessProblem:
+        'How organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible.',
+      approach:
+        'Every scenario runs on Common Chord Global, an entirely fictional enterprise with synthetic internal data.',
+      solution: 'Working interactive prototypes, proposed operating models and bounded evaluation evidence.',
+      impact: 'Business outcomes are hypothetical, not measured ROI.',
+    },
+    note: 'Independent project on a fictional company with synthetic data; kept separate from career results.',
     links: [
-      { label: 'Explore the portfolio', href: IEL_LINKS.portfolio },
-      { label: 'Try the Command Center', href: IEL_LINKS.commandCenter },
+      { label: 'Explore the Intelligent Enterprise Lab', href: IEL_LINKS.portfolio },
     ],
   },
   {
     id: 'case-post-acquisition-integration',
+    slug: 'post-acquisition-integration',
     index: '04',
     classification: 'Professional experience',
+    outcomeKind: 'Realized outcome',
     context: 'Silver City Brewery / Ackley Brands — 2023–2026',
     title: 'Commercial Turnaround & Post-Acquisition Integration',
     status: 'Case study',
@@ -421,12 +432,25 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
       'Leading an 11-person Sales and Marketing team, my approach centered on measurable freedom: clear objectives, accountability and coaching combined with individual autonomy.',
       'In 2024, the business generated $4.7 million in new revenue while operating expenses declined by 18%. Following the acquisition, I led commercial integration activities, strengthened cross-functional communication and maintained strategic customer relationships. I was promoted to Director of Business Development, with expanded international commercial responsibilities.',
     ],
+    sections: {
+      businessProblem: 'Declining brand momentum and portfolio performance at Silver City Brewery.',
+      myRole:
+        'Director of Sales & Marketing, leading an 11-person Sales and Marketing team; after the acquisition, Director of Business Development with expanded international commercial responsibilities.',
+      approach:
+        'Brand revitalization, portfolio optimization, data-driven planning and structured employee development, centered on measurable freedom: clear objectives, accountability and coaching combined with individual autonomy.',
+      solution:
+        'Following the acquisition, I led commercial integration activities, strengthened cross-functional communication and maintained strategic customer relationships.',
+      impact:
+        'In 2024, the business generated $4.7 million in new revenue while operating expenses declined by 18%. I was promoted to Director of Business Development.',
+    },
     note: 'Financial outcomes relate to the pre-acquisition Silver City period. Post-acquisition responsibilities and career progression are distinct outcomes.',
   },
   {
     id: 'case-international-commercial-expansion',
+    slug: 'international-commercial-expansion',
     index: '05',
     classification: 'Professional experience',
+    outcomeKind: 'Preview',
     context: 'Consumer goods and international distribution',
     title: 'International Commercial Expansion',
     status: 'Full case study in development',
@@ -436,8 +460,10 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
   },
   {
     id: 'case-organizational-alignment-systems',
+    slug: 'organizational-alignment-systems',
     index: '06',
     classification: 'Academic consulting',
+    outcomeKind: 'Preview',
     context: 'ESMT Berlin MBA',
     title: 'Organizational Alignment & Systems Thinking',
     status: 'Full case study in development',
@@ -449,11 +475,13 @@ export const CASE_STUDIES: CaseStudyPreview[] = [
 ];
 
 export const ENTERPRISE_LAB_CONTENT = {
-  sectionLabel: '03. Flagship Independent Initiative',
+  sectionLabel: 'Independent applied AI project',
   title: 'The Intelligent Enterprise Lab',
   subtitle: 'Commercial decisions · Workflow coordination · AI governance · Institutional knowledge',
   overview:
-    'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible. I founded it in 2026 and designed it from a business leader’s perspective: each prototype starts from a commercial or organizational problem, not from the technology.',
+    'The Intelligent Enterprise Lab is an independent applied innovation project exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible. Designed from a business leader’s perspective, it brings together commercial strategy, organizational design and practical AI implementation.',
+  hostingNote:
+    'Interactive prototypes run on synthetic data. Free-hosted applications may take a little time to start after inactivity.',
   demonstrations:
     'The public demonstrations run on synthetic data. They include Chord (governed commercial decisions), Tempo (accountable follow-up), Soundcheck (AI-assurance evidence) and Echo (retrieves source-cited evidence from company documents rather than generating answers). The Enterprise Command Center brings them together in one guided journey. Harmony, a proposed operating model, is shown as a design, not a working system.',
   commonChordTitle: 'Common Chord Global: a fictional enterprise',
