@@ -273,7 +273,7 @@ export const EXPERIENCE_TIMELINE: TimelineEntry[] = [
     scope:
       'Exploring enterprise AI adoption from a business leader’s perspective, using a fictional enterprise with synthetic data.',
     accomplishments: [
-      'Founded an independent applied innovation initiative and developed 10 public demonstrations covering commercial intelligence, organizational knowledge, AI governance and workflow coordination.',
+      'Founded an independent applied innovation initiative and developed a portfolio of public interactive demonstrations and operating-model prototypes covering commercial intelligence, organizational knowledge, AI governance and workflow coordination.',
     ],
     capabilities: ['Applied AI', 'AI governance', 'Operating model design'],
   },

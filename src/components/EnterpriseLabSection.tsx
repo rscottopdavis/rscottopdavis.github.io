@@ -50,7 +50,7 @@ export function EnterpriseLabSection() {
                 </li>
                 <li>
                   <span className="font-semibold text-[#F5F1E8]">IEL portfolio:</span> static case studies with links
-                  to every public demo. It loads instantly.
+                  to every public demo. No wake-up wait.
                 </li>
               </ul>
               <p className="mt-4 text-[15px] leading-[1.75] text-[#F5F1E8]/85">
