@@ -195,21 +195,21 @@ export function HeroSection() {
 
                 <div className="mt-5 flex flex-col gap-2.5 border-t border-[#F5F1E8]/15 pt-4">
                   <a
-                    href={IEL_LINKS.portfolio}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#D8B77A] hover:text-[#FCFAF5]"
-                  >
-                    <span>Explore the IEL portfolio</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                  <a
                     href={IEL_LINKS.commandCenter}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-xs font-semibold text-[#D8B77A] hover:text-[#FCFAF5]"
                   >
-                    <span>Try the Enterprise Command Center</span>
+                    <span>Try the Enterprise Command Center (interactive demo)</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={IEL_LINKS.portfolio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#D8B77A] hover:text-[#FCFAF5]"
+                  >
+                    <span>Read the case studies in the IEL portfolio</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                   <a

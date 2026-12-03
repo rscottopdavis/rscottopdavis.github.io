@@ -454,7 +454,7 @@ export const ENTERPRISE_LAB_CONTENT = {
   overview:
     'The Intelligent Enterprise Lab is an independent initiative exploring how organizations can improve commercial decisions, coordinate workflows, govern AI and make institutional knowledge more accessible. I founded it in 2026 and designed it from a business leader’s perspective: each prototype starts from a commercial or organizational problem, not from the technology.',
   demonstrations:
-    'Ten public demonstrations, including Chord (governed commercial decisions), Tempo (accountable follow-up), Soundcheck (AI-assurance evidence), Echo (retrieves source-cited evidence from company documents rather than generating answers) and the Enterprise Command Center, which brings them together in one place.',
+    'The public demonstrations run on synthetic data. They include Chord (governed commercial decisions), Tempo (accountable follow-up), Soundcheck (AI-assurance evidence) and Echo (retrieves source-cited evidence from company documents rather than generating answers). The Enterprise Command Center brings them together in one guided journey. Harmony, a proposed operating model, is shown as a design, not a working system.',
   commonChordTitle: 'Common Chord Global: a fictional enterprise',
   commonChordDescription:
     'Every scenario runs on Common Chord Global, an entirely fictional enterprise with synthetic internal data. It is not a real company, and nothing in the lab uses employer or client information. Humans make every decision; prototypes simulate tasks and do not approve real transactions.',

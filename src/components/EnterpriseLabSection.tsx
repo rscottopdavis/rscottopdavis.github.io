@@ -7,7 +7,7 @@ export function EnterpriseLabSection() {
     <section id="enterprise-lab" className="border-b border-[#D8B77A]/20 bg-[#142D30] text-[#F5F1E8]">
       <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="flex flex-col justify-between lg:col-span-6">
+          <div className="flex flex-col lg:col-span-6">
             <div>
               <p className="text-xs font-medium tracking-[0.14em] text-[#D8B77A]">
                 {ENTERPRISE_LAB_CONTENT.sectionLabel}
@@ -21,6 +21,38 @@ export function EnterpriseLabSection() {
               <p className="mt-6 text-[15px] leading-[1.75] text-[#F5F1E8]/85">
                 {ENTERPRISE_LAB_CONTENT.overview}
               </p>
+
+              {/* UX-001/UX-009: the two routes sit directly under the introduction, labelled by what they are. */}
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <a
+                  href={IEL_LINKS.commandCenter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 bg-[#D8B77A] px-6 py-3.5 text-sm font-semibold text-[#142D30] transition-colors duration-150 hover:bg-[#F5F1E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8B77A]"
+                >
+                  <span>Try the Enterprise Command Center</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={IEL_LINKS.portfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 border border-[#D8B77A]/60 px-6 py-3.5 text-sm font-semibold text-[#F5F1E8] transition-colors duration-150 hover:border-[#D8B77A] hover:text-[#D8B77A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8B77A]"
+                >
+                  <span>Read the case studies</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+              <ul className="mt-3 space-y-1 text-xs leading-relaxed text-[#F5F1E8]/75">
+                <li>
+                  <span className="font-semibold text-[#F5F1E8]">Command Center:</span> an interactive, guided demo on
+                  synthetic data. It runs on free hosting and may take up to a minute to wake on first visit.
+                </li>
+                <li>
+                  <span className="font-semibold text-[#F5F1E8]">IEL portfolio:</span> static case studies with links
+                  to every public demo. It loads instantly.
+                </li>
+              </ul>
               <p className="mt-4 text-[15px] leading-[1.75] text-[#F5F1E8]/85">
                 {ENTERPRISE_LAB_CONTENT.demonstrations}
               </p>
@@ -43,31 +75,6 @@ export function EnterpriseLabSection() {
               </div>
             </div>
 
-            <div className="mt-8 border-t border-[#F5F1E8]/15 pt-6">
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href={IEL_LINKS.portfolio}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-[#D8B77A] px-6 py-3.5 text-sm font-semibold text-[#142D30] transition-colors duration-150 hover:bg-[#F5F1E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8B77A]"
-                >
-                  <span>Explore the portfolio</span>
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={IEL_LINKS.commandCenter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 border border-[#D8B77A]/60 px-6 py-3.5 text-sm font-semibold text-[#F5F1E8] transition-colors duration-150 hover:border-[#D8B77A] hover:text-[#D8B77A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8B77A]"
-                >
-                  <span>Try the Command Center</span>
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-[#F5F1E8]/65">
-                The Command Center runs on free hosting and may take up to a minute to wake on first visit.
-              </p>
-            </div>
           </div>
 
           <div className="flex flex-col justify-between gap-6 lg:col-span-6">
