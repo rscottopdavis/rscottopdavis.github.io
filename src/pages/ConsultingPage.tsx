@@ -10,9 +10,7 @@ export function ConsultingPage() {
       <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8 lg:py-16">
         <PageIntro label="Consulting & Transformation Portfolio" title="Selected transformation case studies">
           <p>
-            Each case says where it comes from (professional experience, academic consulting at ESMT Berlin or an
-            independent project) and what kind of result it reports. Client and employer details are shared only where
-            cleared for publication.
+            Choose a case to explore the business problem, my contribution, and what the work delivered. The outcome label distinguishes measured results, recommendations, and prototypes.
           </p>
         </PageIntro>
 
@@ -36,7 +34,6 @@ function CaseCard({ study }: { study: CaseStudyPreview }) {
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#315D58]">
-          <span className="font-mono tabular-nums">Case {study.index}</span>
           <span className="font-medium">{study.classification}</span>
         </div>
         <h2 className="mt-3 font-editorial text-xl font-medium leading-snug text-[#142D30]">{study.title}</h2>
