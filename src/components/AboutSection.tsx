@@ -29,9 +29,6 @@ export function AboutSection() {
               <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-3">
                 {ABOUT_CONTENT.leadershipValues.map((value) => (
                   <div key={value.index}>
-                    <span className="font-mono text-xs tabular-nums text-[#315D58]">
-                      {value.index}.
-                    </span>
                     <h3 className="mt-1.5 text-sm font-semibold text-[#142D30]">
                       {value.title}
                     </h3>
@@ -41,6 +38,7 @@ export function AboutSection() {
                   </div>
                 ))}
               </div>
+              <a href="/consulting/" className="mt-6 inline-block text-sm font-medium text-[#315D58] underline underline-offset-4">Explore my transformation case studies</a>
             </div>
           </div>
 
