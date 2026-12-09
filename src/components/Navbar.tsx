@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { SITE_PROFILE } from '../data/portfolioContent';
 
@@ -14,13 +14,19 @@ const isActive = (path: string, href: string) => path === href || path.startsWit
 export function Navbar({ path }: { path: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const menuButton = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
+    if (!mobileOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false);
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        menuButton.current?.focus();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#142D30]/12 bg-[#FCFAF5]/95 backdrop-blur-sm no-print">
@@ -40,7 +46,7 @@ export function Navbar({ path }: { path: string }) {
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={active ? 'page' : undefined}
+                aria-current={active ? (path === link.href ? 'page' : 'location') : undefined}
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#142D30] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#D8B77A] after:transition-all after:duration-200 hover:after:w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315D58] ${
                   active ? 'text-[#142D30] after:w-full' : 'after:w-0'
                 }`}
@@ -60,6 +66,7 @@ export function Navbar({ path }: { path: string }) {
           </a>
 
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
@@ -81,7 +88,7 @@ export function Navbar({ path }: { path: string }) {
                 <a
                   key={link.href}
                   href={link.href}
-                  aria-current={active ? 'page' : undefined}
+                  aria-current={active ? (path === link.href ? 'page' : 'location') : undefined}
                   className={`py-2.5 text-base font-medium hover:text-[#315D58] ${
                     active ? 'text-[#142D30] underline decoration-[#D8B77A] decoration-2 underline-offset-8' : 'text-[#142D30]/85'
                   }`}
