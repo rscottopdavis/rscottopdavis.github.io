@@ -21,24 +21,21 @@ export function HomePage() {
             <p className="mt-6 max-w-2xl text-base leading-[1.75] text-[#142D30]/85 sm:text-[17px]">{HERO_CONTENT.lead}</p>
           </div>
 
-
-
-        {/* Three equal destinations: the visitor chooses where to go instead of scrolling a full CV. */}
-        <nav aria-label="Choose a destination" className="row-start-2 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-12">
-          {HOME_DESTINATIONS.map((d) => (
-            <a
-              key={d.href}
-              href={d.href}
-              className="group flex items-center justify-between gap-4 border border-[#142D30]/20 bg-[#142D30] px-6 py-5 text-[#FCFAF5] transition-colors duration-150 hover:bg-[#315D58] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142D30]"
-            >
-              <span>
-                <span className="block font-editorial text-lg font-medium">{d.label}</span>
-                <span className="mt-1 block text-xs text-[#F5F1E8]/80">{d.detail}</span>
-              </span>
-              <ArrowRight className="h-5 w-5 shrink-0 text-[#D8B77A] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-            </a>
-          ))}
-        </nav>
+          <nav aria-label="Choose a destination" className="row-start-2 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-12">
+            {HOME_DESTINATIONS.map((d) => (
+              <a
+                key={d.href}
+                href={d.href}
+                className="group flex items-center justify-between gap-4 border border-[#142D30]/20 bg-[#142D30] px-6 py-5 text-[#FCFAF5] transition-colors duration-150 hover:bg-[#315D58] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142D30]"
+              >
+                <span>
+                  <span className="block font-editorial text-lg font-medium">{d.label}</span>
+                  <span className="mt-1 block text-xs text-[#F5F1E8]/80">{d.detail}</span>
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-[#D8B77A] transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
           <div className="row-start-3 max-w-[260px] sm:max-w-xs lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:max-w-none">
             <EditorialImage
               src={PORTFOLIO_ASSETS.headshot}
