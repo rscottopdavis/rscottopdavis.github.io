@@ -29,7 +29,7 @@ export function CasePage({ study }: { study: CaseStudyPreview }) {
   return (
     <article className="bg-[#FCFAF5]">
       <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-14">
-        <a href="/consulting/" className={`inline-flex items-center gap-1.5 text-xs font-medium text-[#315D58] ${textLink}`}>
+        <a href={`/consulting/#${study.id}`} className={`inline-flex items-center gap-1.5 text-xs font-medium text-[#315D58] ${textLink}`}>
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           All cases
         </a>
@@ -95,7 +95,7 @@ export function CasePage({ study }: { study: CaseStudyPreview }) {
               <ul className="mt-4 space-y-3">
                 {others.map((c) => (
                   <li key={c.id}>
-                    <a href={`/consulting/${c.slug}/`} className="group block">
+                    <a href={`/consulting/${c.slug}/`} className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315D58]">
                       <span className="block text-sm font-medium leading-snug text-[#142D30] group-hover:text-[#315D58]">{c.title}</span>
                       <span className="block text-[11px] text-[#315D58]">
                         {c.classification} · {c.outcomeKind}
