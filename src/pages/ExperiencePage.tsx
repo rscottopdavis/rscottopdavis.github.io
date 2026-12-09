@@ -21,8 +21,8 @@ function CvButtons() {
         className="inline-flex items-center justify-center gap-2 bg-[#142D30] px-5 py-3 text-xs font-medium text-[#FCFAF5] transition-colors hover:bg-[#315D58] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142D30]"
       >
         <FileText className="h-4 w-4 text-[#D8B77A]" aria-hidden="true" />
-        <span>View CV</span>
-        <span className="sr-only">(PDF, opens in a new tab)</span>
+        <span>View CV (PDF)</span>
+        <span className="sr-only">(opens in a new tab)</span>
       </a>
       <a
         href={SITE_PROFILE.cvPdf}
@@ -30,8 +30,7 @@ function CvButtons() {
         className="inline-flex items-center justify-center gap-2 border border-[#142D30]/25 bg-[#FCFAF5] px-5 py-3 text-xs font-medium text-[#142D30] transition-colors hover:border-[#142D30] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142D30]"
       >
         <Download className="h-4 w-4 text-[#315D58]" aria-hidden="true" />
-        <span>Download CV</span>
-        <span className="sr-only">(PDF)</span>
+        <span>Download CV (PDF)</span>
       </a>
     </div>
   );
