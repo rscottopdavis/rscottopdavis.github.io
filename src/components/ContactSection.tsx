@@ -66,8 +66,10 @@ export function ContactSection() {
                       )}
                     </button>
                   </dd>
-                  <dd role="status" className={copyStatus === "failed" ? "mt-2 text-sm" : "sr-only"}>
-                    {copyStatus === "failed" ? "Copy was unavailable. Select the email address above and copy it manually." : copyStatus === "copied" ? "Email address copied." : ""}
+                  <dd className={copyStatus === "failed" ? "mt-2 text-sm" : "sr-only"}>
+                    <span role="status">
+                      {copyStatus === "failed" ? "Copy was unavailable. Select the email address above and copy it manually." : copyStatus === "copied" ? "Email address copied." : ""}
+                    </span>
                   </dd>
                 </div>
 
