@@ -3,15 +3,14 @@ import { Mail, Copy, Check, ExternalLink } from 'lucide-react';
 import { IEL_LINKS, SITE_PROFILE } from '../data/portfolioContent';
 
 export function ContactSection() {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(SITE_PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2400);
+      setCopyStatus("copied");
     } catch {
-      setCopied(false);
+      setCopyStatus("failed");
     }
   };
 
@@ -54,10 +53,10 @@ export function ContactSection() {
                       aria-label="Copy email address"
                       className="inline-flex items-center gap-1.5 border border-[#142D30]/20 bg-[#F5F1E8] px-3 py-1.5 text-xs font-medium text-[#142D30] whitespace-nowrap transition-colors hover:border-[#142D30]"
                     >
-                      {copied ? (
+                      {copyStatus === "copied" ? (
                         <>
                           <Check className="h-3.5 w-3.5 text-[#315D58]" aria-hidden="true" />
-                          <span role="status">Copied</span>
+                          <span>Copied</span>
                         </>
                       ) : (
                         <>
@@ -66,6 +65,9 @@ export function ContactSection() {
                         </>
                       )}
                     </button>
+                  </dd>
+                  <dd role="status" className={copyStatus === "failed" ? "mt-2 text-sm" : "sr-only"}>
+                    {copyStatus === "failed" ? "Copy was unavailable. Select the email address above and copy it manually." : copyStatus === "copied" ? "Email address copied." : ""}
                   </dd>
                 </div>
 
