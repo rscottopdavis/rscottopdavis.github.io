@@ -7,7 +7,7 @@ export function HomePage() {
   return (
     <section id="home" className="bg-[#FCFAF5]">
       <div className="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-x-14 lg:gap-y-10">
           <div className="lg:col-span-7">
             <p className="font-editorial text-2xl font-medium text-[#142D30] sm:text-[1.7rem]">{SITE_PROFILE.name}</p>
             <p className="mt-1.5 text-sm font-medium text-[#315D58]">
@@ -21,19 +21,10 @@ export function HomePage() {
             <p className="mt-6 max-w-2xl text-base leading-[1.75] text-[#142D30]/85 sm:text-[17px]">{HERO_CONTENT.lead}</p>
           </div>
 
-          <div className="order-first max-w-[260px] sm:max-w-xs lg:order-none lg:col-span-5 lg:max-w-none">
-            <EditorialImage
-              src={PORTFOLIO_ASSETS.headshot}
-              alt="Portrait of Scott Davis in a dark suit and striped tie, smiling, against a white background"
-              fallbackTitle="Scott Davis"
-              aspectClassName="aspect-[4/3]"
-              priority
-            />
-          </div>
-        </div>
+
 
         {/* Three equal destinations: the visitor chooses where to go instead of scrolling a full CV. */}
-        <nav aria-label="Choose a destination" className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <nav aria-label="Choose a destination" className="row-start-2 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-12">
           {HOME_DESTINATIONS.map((d) => (
             <a
               key={d.href}
@@ -48,6 +39,16 @@ export function HomePage() {
             </a>
           ))}
         </nav>
+          <div className="row-start-3 max-w-[260px] sm:max-w-xs lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:max-w-none">
+            <EditorialImage
+              src={PORTFOLIO_ASSETS.headshot}
+              alt="Portrait of Scott Davis in a dark suit and striped tie, smiling, against a white background"
+              fallbackTitle="Scott Davis"
+              aspectClassName="aspect-[4/3]"
+              priority
+            />
+          </div>
+        </div>
 
         {/* Career proof points: owner-reported CV results only, never mixed with hypothetical lab benefits. */}
         <div className="mt-12 border-t border-[#142D30]/15 pt-8">
